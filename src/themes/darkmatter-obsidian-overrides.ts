@@ -269,6 +269,7 @@ const noteContentTextStyles = `/* Note content text — dimmed slightly relative
   --text-normal: #9aa8b4ff !important;
   --text-muted: #5c5b87b3 !important;
   --text-faint: #272946ff !important;
+  font-weight: 380;
 }
 .markdown-preview-view pre code,
 .markdown-preview-view code,
