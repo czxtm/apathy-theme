@@ -1,0 +1,842 @@
+/**
+ * apathy /// darkmatter Theme for Obsidian
+ *
+ * Generated from Apathy theme tokens.
+ * Designed to work well with Obsidian and layout snippets like
+ * https://github.com/efemkay/obsidian-modular-css-layout
+ */
+
+/* @settings
+
+name: Apathy Theme
+id: apathy-theme
+settings:
+  -
+    id: publish-note
+    title: Obsidian Publish note
+    description: "Publish sites do not run community plugins. Configure these settings in Obsidian, then copy any resulting custom CSS variables or classes into your Publish custom CSS when needed."
+    type: info-text
+    markdown: true
+  -
+    id: typography
+    title: Typography
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: font-text-size
+    title: Text size
+    type: variable-number-slider
+    default: 16
+    min: 12
+    max: 24
+    step: 1
+    format: px
+  -
+    id: font-small
+    title: Small text size
+    type: variable-number-slider
+    default: 13
+    min: 10
+    max: 18
+    step: 1
+    format: px
+  -
+    id: layout
+    title: Layout
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: apathy-hide-title
+    title: Hide page title
+    description: Hide the rendered page title in Obsidian and Obsidian Publish.
+    type: class-toggle
+  -
+    id: image-radius
+    title: Image radius
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: callouts
+    title: Callouts
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: callout-radius
+    title: Callout radius
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: callout-border-width
+    title: Callout border width
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 4
+    step: 1
+    format: px
+  -
+    id: cards
+    title: Cards
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: cards-min-width
+    title: Card minimum width
+    type: variable-number-slider
+    default: 180
+    min: 120
+    max: 360
+    step: 10
+    format: px
+  -
+    id: cards-padding
+    title: Card padding
+    type: variable-number-slider
+    default: 1.2
+    min: 0.5
+    max: 3
+    step: 0.1
+    format: em
+  -
+    id: cards-image-height
+    title: Card image height
+    type: variable-number-slider
+    default: 400
+    min: 120
+    max: 720
+    step: 20
+    format: px
+  -
+    id: cards-image-fit
+    title: Card image fit
+    type: variable-select
+    default: contain
+    options:
+      -
+        label: Contain
+        value: contain
+      -
+        label: Cover
+        value: cover
+      -
+        label: Fill
+        value: fill
+  -
+    id: image-grid
+    title: Image grid
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: img-grid-gap
+    title: Image grid gap
+    type: variable-number-slider
+    default: 0.5
+    min: 0
+    max: 2
+    step: 0.05
+    format: rem
+  -
+    id: img-grid-fit
+    title: Image grid fit
+    type: variable-select
+    default: cover
+    options:
+      -
+        label: Cover
+        value: cover
+      -
+        label: Contain
+        value: contain
+      -
+        label: Fill
+        value: fill
+
+*/
+
+.theme-dark.apathy-theme-apathy-darkmatter,
+body.theme-dark.apathy-theme-apathy-darkmatter,
+.theme-dark {
+  --background-primary: #09090bff;
+  --background-primary-alt: #07070eff;
+  --background-secondary: #07070944;
+  --background-secondary-alt: #10101bff;
+  --background-modifier-cover: #3a3f541a;
+  --background-modifier-hover: #10101bff;
+  --background-modifier-active-hover: #2d3143f3;
+  --background-modifier-border: #52559e14;
+  --background-modifier-border-hover: #4b3f8166;
+  --background-modifier-border-focus: #252527ff;
+  --background-modifier-form-field: #100f1cd6;
+  --text-normal: #afbac4ff;
+  --text-muted: #676597ab;
+  --text-faint: #2a2d4dff;
+  --text-accent: #9a8ff1cf;
+  --text-accent-hover: #a59afdcf;
+  --interactive-normal: #07070944;
+  --interactive-hover: #10101bff;
+  --interactive-accent: #9a8ff1cf;
+  --interactive-accent-hover: #a59afdcf;
+  --interactive-success: #ccf1acff;
+  --interactive-warning: #ebd8bee8;
+  --interactive-accent-rgb: 154, 143, 241;
+  --text-highlight-bg: #2d3143f3;
+  --text-selection: #2d3143f3;
+  --titlebar-background: #07070eff;
+  --titlebar-background-focused: #09090bff;
+  --titlebar-text-color: #676597ab;
+  --titlebar-text-color-focused: #afbac4ff;
+  --nav-item-background-hover: #10101bff;
+  --nav-item-background-active: #2d3143f3;
+  --nav-item-color: #676597ab;
+  --nav-item-color-hover: #afbac4ff;
+  --nav-item-color-active: #afbac4ff;
+  --tab-background-active: #09090bff;
+  --tab-background-inactive: #07070eff;
+  --tab-text-color: #676597ab;
+  --tab-text-color-active: #afbac4ff;
+  --tab-outline-color: #52559e14;
+  --tab-divider-color: #14151ee6;
+  --icon-color: #676597ab;
+  --icon-color-hover: #afbac4ff;
+  --icon-color-focused: #9a8ff1cf;
+  --code-background: #060609ff;
+  --code-normal: #545c7ee6;
+  --code-comment: #282948de;
+  --code-function: #f2cdcdff;
+  --code-keyword: #4a5585ff;
+  --code-string: #c6d4cbee;
+  --code-value: #7bc2dfff;
+  --code-operator: #adaca2ff;
+  --code-tag: #7bc2dfff;
+  --blockquote-background-color: #10101bff;
+  --blockquote-border-color: #52559e14;
+  --hr-color: #14151ee6;
+  --prompt-border-color: #52559e14;
+  --prompt-results-background: #07070944;
+  --prompt-results-border-color: #52559e14;
+  --caret-color: #9a8ff1cf;
+  --cursor-line-background: #19163154;
+  --editor-background: #09090fcc;
+  --editor-foreground: #545c7ee6;
+  --input-shadow: none;
+  --text-error: #d96a92ff;
+  --text-warning: #ebd8bee8;
+  --text-success: #ccf1acff;
+  --text-on-accent: #c9d8ffd1;
+  --color-red-rgb: 217, 106, 146;
+  --color-orange-rgb: 235, 216, 190;
+  --color-cyan-rgb: 147, 167, 230;
+  --color-green-rgb: 204, 241, 172;
+  --callout-border-width: 1px;
+  --callout-radius: 8px;
+  --font-text-size: 16px;
+  --font-small: 13px;
+  --cards-min-width: 180px;
+  --cards-max-width: 1fr;
+  --cards-mobile-width: 180px;
+  --cards-image-height: 400px;
+  --cards-padding: 1.2em;
+  --cards-image-fit: contain;
+  --cards-background: transparent;
+  --cards-border-width: 1px;
+  --cards-aspect-ratio: auto;
+  --cards-columns: repeat(auto-fit, minmax(var(--cards-min-width), var(--cards-max-width)));
+  --image-radius: 8px;
+  --img-grid-fit: cover;
+  --img-grid-background: transparent;
+  --image-grid-fit: var(--img-grid-fit);
+  --image-grid-background: var(--img-grid-background);
+  --img-grid-gap: 0.5rem;
+  --metadata-label-text-color: #2a2d4dff;
+  --metadata-input-background: #100f1cd6;
+  --metadata-input-text-color: #a8adc9c2;
+  --metadata-input-text-color-active: #a8adc9c2;
+  --metadata-input-text-color-placeholder: #555972c2;
+  --metadata-input-background-hover: #10101bff;
+  --metadata-input-border-color: #52559e14;
+}
+
+.theme-dark .callout[data-callout="note"] {
+  --callout-color: 154, 143, 241;
+}
+.theme-dark .callout[data-callout="abstract"] {
+  --callout-color: 154, 143, 241;
+}
+.theme-dark .callout[data-callout="summary"] {
+  --callout-color: 154, 143, 241;
+}
+.theme-dark .callout[data-callout="tldr"] {
+  --callout-color: 154, 143, 241;
+}
+.theme-dark .callout[data-callout="info"] {
+  --callout-color: 147, 167, 230;
+}
+.theme-dark .callout[data-callout="todo"] {
+  --callout-color: 147, 167, 230;
+}
+.theme-dark .callout[data-callout="tip"] {
+  --callout-color: 204, 241, 172;
+}
+.theme-dark .callout[data-callout="success"] {
+  --callout-color: 204, 241, 172;
+}
+.theme-dark .callout[data-callout="check"] {
+  --callout-color: 204, 241, 172;
+}
+.theme-dark .callout[data-callout="done"] {
+  --callout-color: 204, 241, 172;
+}
+.theme-dark .callout[data-callout="question"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="help"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="faq"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="warning"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="caution"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="attention"] {
+  --callout-color: 235, 216, 190;
+}
+.theme-dark .callout[data-callout="failure"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="fail"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="missing"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="danger"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="error"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="bug"] {
+  --callout-color: 217, 106, 146;
+}
+.theme-dark .callout[data-callout="example"] {
+  --callout-color: 154, 143, 241;
+}
+.theme-dark .callout[data-callout="quote"] {
+  --callout-color: 103, 101, 151;
+}
+
+.apathy-hide-title .inline-title {
+  display: none;
+}
+
+
+:root {
+  --color-red-rgb: 217, 106, 146;
+  --color-orange-rgb: 235, 216, 190;
+  --color-yellow-rgb: 235, 216, 190;
+  --color-green-rgb: 204, 241, 172;
+  --color-cyan-rgb: 147, 167, 230;
+  --color-purple-rgb: 205, 92, 242;
+  --color-pink-rgb: 171, 171, 255;
+  --color-red: #d96a92ff;
+  --color-orange: #ebd8bee8;
+  --color-yellow: #ebd8bee8;
+  --color-green: #ccf1acff;
+  --color-cyan: #93a7e6f0;
+  --color-purple: #cd5cf2ff;
+  --color-pink: #ababffff;
+  --accent-h: 210.73;
+  --accent-s: 50.78%;
+  --accent-l: 75.29%;
+  --bg1: #09090b;
+  --bg2: #07070944;
+  --bg3: #10101bff;
+  --divider-color: #14151ee6;
+  --ui1: #14151ee6;
+  --ui2: #52559e14;
+  --ui3: #4b3f8166;
+  --tx1: #c9d8ffd1;
+  --tx2: #676597ab;
+  --tx3: #2a2d4dff;
+  --tx4: #b4c4f4e6;
+  --ax1: #9a8ff1cf;
+  --ax2: #a59afdcf;
+  --ax3: #9a8ff1cf;
+  --hl1: #2d3143f3;
+  --mono100: white;
+  --mono0: black;
+
+  --font-monospace-default: "Monaspace Xenon Var";
+  --font-interface-theme: "Inter Variable";
+  --font-interface: var(--font-interface-theme, var(--font-default));
+  --font-text-theme: "Lora";
+  --font-text: var(--font-text-theme), var(--font-default);
+  --font-monospace-theme: var(--font-monospace-default);
+  --font-monospace: var(--font-monospace-theme), var(--font-monospace-default);
+  --font-mermaid: var(--font-text);
+  --font-text-size: 13px;
+  --blog-font-family: var(--font-text);
+  --font-sans: var(--font-interface-theme);
+  --font-mono: var(--font-monospace-default);
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="example"] {
+  --callout-color: 180, 231, 223;
+}
+
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+  --callout-color: 147, 167, 230;
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: 204, 241, 172;
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: 235, 216, 190;
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  --callout-color: 217, 106, 146;
+}
+
+.callout[data-callout="quote"] {
+  --callout-color: 103, 101, 151;
+}
+
+.theme-dark.apathy-theme-apathy-darkmatter,
+body.theme-dark.apathy-theme-apathy-darkmatter,
+.theme-dark {
+  --background-primary: #09090bff !important;
+  --background-primary-alt: #07070eff !important;
+  --background-secondary: #070709ff !important;
+  --background-secondary-alt: #10101bff !important;
+  --background-modifier-cover: #3a3f541a !important;
+  --background-modifier-hover: #10101bff !important;
+  --background-modifier-active-hover: #2d3143f3 !important;
+  --background-modifier-border: #52559e14 !important;
+  --background-modifier-border-hover: #4b3f8166 !important;
+  --background-modifier-border-focus: #252527ff !important;
+  --background-modifier-form-field: #100f1cd6 !important;
+  --text-normal: #afbac4ff !important;
+  --text-muted: #676597ab !important;
+  --text-faint: #2a2d4dff !important;
+  --text-accent: #9a8ff1cf !important;
+  --text-accent-hover: #a59afdcf !important;
+  --interactive-normal: #07070944 !important;
+  --interactive-hover: #10101bff !important;
+  --interactive-accent: #9a8ff1cf !important;
+  --interactive-accent-hover: #a59afdcf !important;
+  --interactive-success: #ccf1acff !important;
+  --interactive-warning: #ebd8bee8 !important;
+  --interactive-accent-rgb: 154, 143, 241 !important;
+  --text-highlight-bg: #2d3143f3 !important;
+  --text-selection: #2d3143f3 !important;
+  --titlebar-background: #07070eff !important;
+  --titlebar-background-focused: #09090bff !important;
+  --titlebar-text-color: #676597ab !important;
+  --titlebar-text-color-focused: #afbac4ff !important;
+  --nav-item-background-hover: #10101bff !important;
+  --nav-item-background-active: #2d3143f3 !important;
+  --nav-item-color: #676597ab !important;
+  --nav-item-color-hover: #afbac4ff !important;
+  --nav-item-color-active: #afbac4ff !important;
+  --tab-background-active: #09090bff !important;
+  --tab-background-inactive: #07070eff !important;
+  --tab-text-color: #676597ab !important;
+  --tab-text-color-active: #afbac4ff !important;
+  --tab-outline-color: #52559e14 !important;
+  --tab-divider-color: #14151ee6 !important;
+  --icon-color: #676597ab !important;
+  --icon-color-hover: #afbac4ff !important;
+  --icon-color-focused: #9a8ff1cf !important;
+  --code-background: #060609ff !important;
+  --code-normal: #b4c4f4e6 !important;
+  --code-comment: #282948de !important;
+  --code-function: #f2cdcdff !important;
+  --code-keyword: #4a5585ff !important;
+  --code-string: #c6d4cbee !important;
+  --code-value: #7bc2dfff !important;
+  --code-tag: #c0c7e8ff !important;
+  --h1-color: #cbd5e4ff !important;
+  --h2-color: #cbd5e4ff !important;
+  --h3-color: #cbd5e4ff !important;
+  --h4-color: #cbd5e4ff !important;
+  --h5-color: #cbd5e4ff !important;
+  --h6-color: #cbd5e4ff !important;
+
+  --code-operator: #adaca2ff !important;
+  --cursor-line-background: #19163154 !important;
+  --editor-foreground: #b4c4f4e6 !important;
+  --blockquote-background-color: #10101bff !important;
+  --blockquote-border-color: #52559e14 !important;
+  --hr-color: #14151ee6 !important;
+  --prompt-border-color: #52559e14 !important;
+  --prompt-results-background: #07070944 !important;
+  --prompt-results-border-color: #52559e14 !important;
+  --caret-color: #9a8ff1cf !important;
+  --editor-background: #09090fcc !important;
+  --input-shadow: none !important;
+  --text-error: #d96a92ff !important;
+  --text-warning: #ebd8bee8 !important;
+  --text-success: #ccf1acff !important;
+  --text-on-accent: #c9d8ffd1 !important;
+  --callout-border-width: 1px !important;
+  --callout-radius: 8px !important;
+  --font-text-size: 16px !important;
+  --font-small: 13px !important;
+  --cards-min-width: 180px !important;
+  --cards-max-width: 1fr !important;
+  --cards-mobile-width: 180px !important;
+  --cards-image-height: 400px !important;
+  --cards-padding: 1.2em !important;
+  --cards-image-fit: contain !important;
+  --cards-background: transparent !important;
+  --cards-border-width: 1px !important;
+  --cards-aspect-ratio: auto !important;
+  --cards-columns: repeat(auto-fit, minmax(var(--cards-min-width), var(--cards-max-width))) !important;
+  --image-radius: 8px !important;
+  --img-grid-fit: cover !important;
+  --img-grid-background: transparent !important;
+  --image-grid-fit: var(--img-grid-fit) !important;
+  --image-grid-background: var(--img-grid-background) !important;
+  --img-grid-gap: 0.5rem !important;
+  --metadata-label-text-color: #2a2d4dff !important;
+  --metadata-input-background: #100f1cd6 !important;
+  --metadata-input-text-color: #a8adc9c2 !important;
+  --metadata-input-text-color-active: #a8adc9c2 !important;
+  --metadata-input-text-color-placeholder: #555972c2 !important;
+  --metadata-input-background-hover: #10101bff !important;
+  --metadata-input-border-color: #52559e14 !important;
+}
+
+/* Source mode (CM6) heading colors — Obsidian's .HyperMD-header-* / .cm-header-*
+ * selectors inherit --h*-color, but some base themes override them with higher
+ * specificity. These rules ensure the blended color applies in source mode too. */
+.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.markdown-source-view.mod-cm6 .cm-header-1 { color: #cbd5e4ff !important; }
+.markdown-source-view.mod-cm6 .HyperMD-header-2,
+.markdown-source-view.mod-cm6 .cm-header-2 { color: #cbd5e4ff !important; }
+.markdown-source-view.mod-cm6 .HyperMD-header-3,
+.markdown-source-view.mod-cm6 .cm-header-3 { color: #cbd5e4ff !important; }
+.markdown-source-view.mod-cm6 .HyperMD-header-4,
+.markdown-source-view.mod-cm6 .cm-header-4 { color: #cbd5e4ff !important; }
+.markdown-source-view.mod-cm6 .HyperMD-header-5,
+.markdown-source-view.mod-cm6 .cm-header-5 { color: #cbd5e4ff !important; }
+.markdown-source-view.mod-cm6 .HyperMD-header-6,
+.markdown-source-view.mod-cm6 .cm-header-6 { color: #cbd5e4ff !important; }
+
+/* Opaque app chrome keeps macOS translucency from washing out the navbar. */
+.is-translucent .workspace-ribbon.mod-left,
+.is-translucent .workspace-ribbon.mod-right,
+.is-translucent .workspace-tab-header-container,
+.is-translucent .workspace-tabs,
+.is-translucent .titlebar {
+  background-color: #070709 !important;
+}
+
+/* Blog-post layout — mirrors theme.src.css so reading view and published
+ * site share content-area values. Blog-post --blog-* tokens are defined in
+ * the shared palette above. */
+
+:is(.markdown-preview-view,
+  .markdown-rendered,
+  .markdown-source-view.mod-cm6).blog-post,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) {
+  color: var(--blog-text);
+  background: var(--blog-background);
+  --file-line-width: 700px;
+}
+
+.markdown-source-view.mod-cm6.blog-post,
+body.blog-post .markdown-source-view.mod-cm6 {
+  --source-font-text-size: var(--font-text-size);
+  --source-line-height: 1.68;
+  --source-syntax: color-mix(in srgb, var(--blog-muted) 72%, transparent);
+  --source-active-line: color-mix(in srgb, var(--blog-surface) 78%, transparent);
+  color: var(--blog-text);
+  background: var(--blog-background);
+  font-family: var(--blog-font-family);
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-editor,
+body.blog-post .markdown-source-view.mod-cm6 .cm-editor,
+.markdown-source-view.mod-cm6.blog-post .cm-scroller,
+body.blog-post .markdown-source-view.mod-cm6 .cm-scroller {
+  color: var(--blog-text);
+  background: var(--blog-background);
+  font-family: var(--blog-font-family);
+  font-size: var(--source-font-text-size);
+  line-height: var(--source-line-height);
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-contentContainer,
+body.blog-post .markdown-source-view.mod-cm6 .cm-contentContainer {
+  max-width: var(--blog-feed-line-width);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-content,
+body.blog-post .markdown-source-view.mod-cm6 .cm-content {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+  padding: 0 0 6rem !important;
+  color: var(--blog-text);
+  font-family: var(--blog-font-family);
+  font-size: var(--source-font-text-size);
+  font-weight: 360;
+  line-height: var(--source-line-height);
+  letter-spacing: -0.011em;
+  caret-color: var(--blog-link);
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-line,
+body.blog-post .markdown-source-view.mod-cm6 .cm-line {
+  padding-inline: 0;
+  color: var(--blog-text);
+  line-height: var(--source-line-height);
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-active,
+body.blog-post .markdown-source-view.mod-cm6 .cm-active {
+  position: relative;
+  overflow: visible;
+}
+
+.markdown-source-view.mod-cm6.blog-post .cm-active.cm-gutterElement::after,
+body.blog-post .markdown-source-view.mod-cm6 .cm-active.cm-gutterElement::after {
+  content: "";
+  z-index: -1;
+  background: hsla(240, 58%, 6%, 0.8);
+  border-radius: 3px;
+  position: absolute;
+  top: 0;
+  left: 4px;
+  bottom: 0;
+  right: 0px;
+}
+
+.markdown-source-view.mod-cm6.blog-post:not(.is-live-preview) :is(.cm-formatting,
+  .cm-formatting-header,
+  .cm-formatting-list,
+  .cm-formatting-quote,
+  .cm-formatting-link,
+  .cm-url),
+body.blog-post .markdown-source-view.mod-cm6:not(.is-live-preview) :is(.cm-formatting,
+  .cm-formatting-header,
+  .cm-formatting-list,
+  .cm-formatting-quote,
+  .cm-formatting-link,
+  .cm-url) {
+  color: var(--source-syntax);
+  font-family: var(--font-monospace);
+  font-size: 0.86em;
+  font-weight: 400;
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.HyperMD-header, .cm-header),
+body.blog-post .markdown-source-view.mod-cm6 :is(.HyperMD-header, .cm-header) {
+  color: #fff;
+  font-family: var(--blog-font-family);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.HyperMD-header-1, .cm-header-1),
+body.blog-post .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .cm-header-1) {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.HyperMD-header-2, .cm-header-2),
+body.blog-post .markdown-source-view.mod-cm6 :is(.HyperMD-header-2, .cm-header-2) {
+  font-size: 1.65rem;
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.cm-strong, .cm-strong .cm-formatting),
+body.blog-post .markdown-source-view.mod-cm6 :is(.cm-strong, .cm-strong .cm-formatting) {
+  color: #fff;
+  font-weight: 650;
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.cm-em, .cm-em .cm-formatting),
+body.blog-post .markdown-source-view.mod-cm6 :is(.cm-em, .cm-em .cm-formatting) {
+  color: color-mix(in srgb, var(--blog-text) 86%, var(--blog-muted));
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.cm-link, .cm-hmd-internal-link),
+body.blog-post .markdown-source-view.mod-cm6 :is(.cm-link, .cm-hmd-internal-link) {
+  color: var(--blog-link);
+  text-decoration-color: color-mix(in srgb, var(--blog-link) 32%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.markdown-source-view.mod-cm6.blog-post :is(.cm-inline-code, .HyperMD-codeblock, .cm-hmd-codeblock),
+body.blog-post .markdown-source-view.mod-cm6 :is(.cm-inline-code, .HyperMD-codeblock, .cm-hmd-codeblock) {
+  color: #d8d8ff;
+  background: color-mix(in srgb, var(--blog-surface) 76%, transparent);
+  font-family: var(--font-monospace);
+  font-size: 0.92em;
+}
+
+.markdown-source-view.mod-cm6.blog-post .HyperMD-quote,
+body.blog-post .markdown-source-view.mod-cm6 .HyperMD-quote {
+  color: var(--blog-muted);
+  border-left: 3px solid #3f3f46;
+  padding-left: 1.1rem;
+}
+
+.markdown-reading-view h1 {
+  font-family:
+    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post .markdown-preview-sizer,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) {
+  position: relative;
+  isolation: isolate;
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) 6rem;
+  font-family: var(--blog-font-family);
+}
+
+.markdown-source-view.mod-cm6.source-mode-raw:not(.blog-post) .cm-scroller,
+body:not(.blog-post) .markdown-source-view.mod-cm6.source-mode-raw .cm-scroller {
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) 6rem !important;
+}
+
+:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6).blog-post .inline-title,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) .inline-title {
+  max-width: var(--file-line-width);
+  margin: 2.4rem auto 2rem 0;
+  font-family: var(--blog-font-family);
+  font-size: 32px;
+  font-weight: 680;
+  line-height: 1.02;
+}
+
+.markdown-source-view.mod-cm6.blog-post .inline-title,
+body.blog-post .markdown-source-view.mod-cm6 .inline-title {
+  width: min(100%, var(--file-line-width));
+  margin: 2.4rem auto 2rem;
+  padding-inline: 0;
+  color: #fff;
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post :is(p, ul, ol, blockquote),
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) :is(p, ul, ol, blockquote) {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+  color: var(--blog-text);
+  font-family: var(--blog-font-family);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post p,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) p {
+  margin-block: var(--p-spacing);
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post :is(h1, h2, h3, h4, h5, h6),
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) :is(h1, h2, h3, h4, h5, h6) {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+  font-family: var(--blog-font-family);
+  font-feature-settings:
+    "calt",
+    "liga",
+    "ss01",
+    "cv01" 2,
+    "cv31" 1,
+    "wdth" 100,
+    "wght" 500;
+  letter-spacing: -0.01rem;
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post h1,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) h1 {
+  font-size: var(--h1-size);
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post h2,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) h2 {
+  margin-top: 3.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--blog-border);
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post a,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) a {
+  color: var(--blog-link);
+  text-underline-offset: 0.18em;
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post blockquote,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) blockquote {
+  padding: 0.35rem 0 0.35rem 1.35rem;
+  color: var(--blog-muted);
+  font-size: 1.15em;
+  border-left: 3px solid #3f3f46;
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post img,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) img {
+  display: block;
+  width: min(100%, 920px);
+  max-width: none;
+  margin: 2.25rem auto;
+  border-radius: calc(var(--image-radius) * 1.5);
+}
+
+:is(.markdown-preview-view, .markdown-rendered).blog-post hr,
+body.blog-post :is(.markdown-preview-view, .markdown-rendered) hr {
+  max-width: 8rem;
+  margin: 3rem auto;
+  border-color: var(--blog-border);
+}
+
+/* Hide tooling/theme files from the Obsidian file explorer */
+.nav-file:has(.nav-file-title[data-path^="publish"]),
+.nav-file:has(.nav-file-title[data-path^="theme"]),
+.nav-file:has(.nav-file-title[data-path^="package"]) {
+  display: none;
+}
