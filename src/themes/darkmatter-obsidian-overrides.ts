@@ -270,6 +270,12 @@ const noteContentTextStyles = `/* Note content text — dimmed slightly relative
   --text-muted: #5c5b87b3 !important;
   --text-faint: #272946ff !important;
 }
+.markdown-preview-view pre code,
+.markdown-preview-view code,
+.markdown-rendered pre code,
+.markdown-rendered code {
+  --code-normal: #a1aed9e9 !important;
+}
 .markdown-source-view.mod-cm6 .cm-content,
 .markdown-source-view.mod-cm6 .cm-line {
   color: #9aa8b4ff !important;
