@@ -260,6 +260,24 @@ const sourceModeHeadingStyles = `/* Source mode (CM6) heading colors — Obsidia
 .markdown-source-view.mod-cm6 .HyperMD-header-6,
 .markdown-source-view.mod-cm6 .cm-header-6 { color: #cbd5e4ff !important; }`;
 
+
+const noteContentTextStyles = `/* Note content text — dimmed slightly relative to UI text-normal.
+ * Scoped to reading view and CM6 source editor content only so nav, tabs,
+ * and other chrome retain the brighter --text-normal. */
+.markdown-preview-view,
+.markdown-rendered {
+  --text-normal: #9aa8b4ff !important;
+  --text-muted: #5c5b87b3 !important;
+  --text-faint: #272946ff !important;
+}
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line {
+  color: #9aa8b4ff !important;
+}
+.markdown-source-view.mod-cm6 .cm-content .cm-hmd-indenter,
+.markdown-source-view.mod-cm6 .cm-content .cm-formatting {
+  color: #5c5b87b3 !important;
+}`;
 const appStyles = `/* Blog-post layout — mirrors theme.src.css so reading view and published
  * site share content-area values. Blog-post --blog-* tokens are defined in
  * the shared palette above. */
@@ -540,6 +558,7 @@ export const darkmatterObsidianOverrides = [
 	calloutMapping,
 	themeDarkBlock,
 	sourceModeHeadingStyles,
+	noteContentTextStyles,
 	translucentChromeStyles,
 	appStyles,
 ].join("\n\n");
