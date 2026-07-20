@@ -140,6 +140,7 @@ function obsidianVars(
 		"--code-string": toHex(t.tokens.strings.default),
 		"--code-value": toHex(t.tokens.literals.default),
 		"--code-operator": toHex(t.tokens.operators.default),
+		"--code-tag": toHex(t.tokens.constants.default),
 		"--blockquote-background-color": raised,
 		"--blockquote-border-color": border,
 		"--hr-color": borderSubtle,

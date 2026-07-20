@@ -19,6 +19,13 @@ function expectStyleSettings(css: string): void {
 }
 
 describe("obsidian style settings", () => {
+	test("app snippet maps --code-tag from tokens.constants.default", () => {
+		const css = mapObsidian(minted);
+
+		expect(css).toContain("--code-tag: #7bc2dfff;");
+		expect(css).toContain("--code-value: #7bc2dfff;");
+	});
+
 	test("app snippet includes Style Settings metadata", () => {
 		const css = mapObsidian(minted);
 

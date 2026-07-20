@@ -16,6 +16,8 @@ import { apatheticOcean } from "./themes/apatheticOcean";
 import { apathy } from "./themes/apathy";
 import { apathyExperimental } from "./themes/apathyExperimental";
 // Import theme definitions
+import { darkmatter } from "./themes/darkmatter";
+import { darkmatterObsidianOverrides } from "./themes/darkmatter-obsidian-overrides";
 import { minted } from "./themes/minted";
 import { mintedTheory } from "./themes/mintedTheory";
 import { slate } from "./themes/slate";
@@ -34,6 +36,8 @@ interface ThemeConfig {
 	shikiOutputPath?: string;
 	/** Output path for Obsidian snippet (optional) */
 	obsidianOutputPath?: string;
+	/** Verbatim CSS appended after the generated Obsidian snippet variables */
+	obsidianOverrides?: string;
 	/** Output path for Obsidian Publish theme (optional) */
 	obsidianPublishOutputPath?: string;
 	/** Output path for OpenCode TUI theme (optional) */
@@ -99,6 +103,15 @@ const themes: ThemeConfig[] = [
 		obsidianOutputPath: "./packages/obsidian/apathy-experimental.css",
 		obsidianPublishOutputPath: "./packages/obsidian/publish/apathy-experimental.css",
 		opencodeOutputPath: "./packages/opencode/apathy-experimental.json",
+	},
+	{
+		theme: darkmatter,
+		outputPath: "./dist/darkmatter.json",
+		zedOutputPath: "./packages/zed/themes/darkmatter.json",
+		shikiOutputPath: "./dist/shiki/darkmatter.json",
+		obsidianOutputPath: "./packages/obsidian/darkmatter.css",
+		obsidianOverrides: darkmatterObsidianOverrides,
+		opencodeOutputPath: "./packages/opencode/darkmatter.json",
 	},
 ];
 
@@ -341,7 +354,10 @@ Examples:
 			const obsidianTheme = mapObsidian(config.theme, {
 				filters: Object.keys(filters).length > 0 ? filters : undefined,
 			});
-			await bun.write(config.obsidianOutputPath, obsidianTheme);
+			const obsidianCss = config.obsidianOverrides
+				? `${obsidianTheme}\n\n${config.obsidianOverrides}\n`
+				: obsidianTheme;
+			await bun.write(config.obsidianOutputPath, obsidianCss);
 			console.log(
 				`Built: ${config.theme.name} (Obsidian) -> ${config.obsidianOutputPath}`,
 			);
