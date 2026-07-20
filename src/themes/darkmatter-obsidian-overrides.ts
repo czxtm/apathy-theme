@@ -177,12 +177,12 @@ body.theme-dark.apathy-theme-apathy-darkmatter,
   --code-string: #c6d4cbee !important;
   --code-value: #7bc2dfff !important;
   --code-tag: #c0c7e8ff !important;
-  --h1-color: #cbd5e4ff !important;
-  --h2-color: #cbd5e4ff !important;
-  --h3-color: #cbd5e4ff !important;
-  --h4-color: #cbd5e4ff !important;
-  --h5-color: #cbd5e4ff !important;
-  --h6-color: #cbd5e4ff !important;
+  --h1-color: #b5bdcbff !important;
+  --h2-color: #b5bdcbff !important;
+  --h3-color: #b5bdcbff !important;
+  --h4-color: #b5bdcbff !important;
+  --h5-color: #b5bdcbff !important;
+  --h6-color: #b5bdcbff !important;
 
   --code-operator: #adaca2ff !important;
   --cursor-line-background: #19163154 !important;
