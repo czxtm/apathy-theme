@@ -58,6 +58,7 @@ export const p = {
   black: bg(L + 0.012, C * 0.41, H + 1),
   semiblack: bg(L - 0.012, C * 0.29, H + 1),
   obsidian: bg(L + 0.091, C * 2.25, H + 1),
+  deepNight: oklch(0.096, 0.02, 257, 0.957),
 
   // ── Foreground ramp (surface hue family, lightness varies) ──────────
   charcoal: bg(L + 0.206, C * 2.35, H - 11),

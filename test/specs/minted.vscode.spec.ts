@@ -1,13 +1,109 @@
-export const expected = {
+import { VSCodeThemeFile } from "#/integrations/vscode.ts";
+
+export const expected: Partial<VSCodeThemeFile> = {
   name: "apathy /// minted",
   type: "dark",
   semanticHighlighting: true,
+  tokenColors: [
+    {
+      scope: ["source"],
+      settings: {
+        foreground: "#afb6cc",
+      },
+    },
+    {
+      scope: ["string"],
+      settings: {
+        foreground: "#abbc98",
+      },
+    },
+    {
+      scope: ["constant.language.import-export-all"],
+      settings: {
+        foreground: "#e979facf",
+      },
+    },
+    {
+      scope: ["storage.type", "keyword.control"],
+      settings: {
+        foreground: "#b4befe",
+      },
+    },
+    {
+      scope: ["keyword.control.import"],
+      settings: {
+        foreground: "#4d548a",
+      },
+    },
+    {
+      scope: ["keyword.control.flow"],
+      settings: {
+        foreground: "#5a629f",
+      },
+    },
+    {
+      scope: ["keyword.control.export"],
+      settings: {
+        foreground: "#5a629f",
+      },
+    },
+    {
+      scope: ["storage.type"],
+      settings: {
+        foreground: "#6b719f",
+      },
+    },
+    {
+      scope: ["variable.other"],
+      settings: {
+        foreground: "#afb6cc",
+      },
+    },
+    {
+      scope: ["punctuation"],
+      settings: {
+        foreground: "#8a8aa4b5",
+      },
+    },
+    {
+      scope: ["keyword.operator.namespace"],
+      settings: {
+        foreground: "#6c6c9db5",
+      },
+    },
+    {
+      scope: ["keyword.operator.logical", "storage.type.function.arrow"],
+      settings: {
+        foreground: "#b3459de4",
+      },
+    },
+  ],
+  semanticTokenColors: {
+    keyword: "#7887c9ed",
+    "function.readonly": "#f2cdcd",
+    operator: "#b763e5",
+    macro: "#ffbba4",
+    variable: "#c0c6edde",
+    string: "#a6c5b1",
+    "*.namespace": "#b7bcda",
+    enum: "#b7bcda",
+    parameter: "#a0a3d6",
+    "*.declaration": "#b7bcda",
+    const: "#fba174",
+    "*.library": "#d3cff2",
+    "enum.defaultLibrary": "#d8b6ff",
+    function: "#c4caff",
+    "function.declaration": "#bcfff2",
+    punctuation: "#6878c8ae",
+    property: "#9392b3d9",
+    "struct.defaultLibrary": "#6c6c6c",
+  },
   colors: {
     "editor.background": "#090910ff",
     "editor.foreground": "#545c7ee6",
-    "sideBar.background": "#08080e",
+    "sideBar.background": "#070709",
     "tree.indentGuidesStroke": "#36367099",
-    "tree.inactiveIndentGuidesStroke": "#12121add",
+    "tree.inactiveIndentGuidesStroke": "#1A18248e",
     "tab.inactiveBackground": "#0c0c13ff",
     "sideBar.foreground": "#515b76c9",
     "gitDecoration.modifiedResourceForeground": "#7786b7f4",
@@ -22,14 +118,22 @@ export const expected = {
     "editorGutter.addedBackground": "#01121157",
     "minimapGutter.addedBackground": "#01121157",
     "gitlens.decorations.addedForegroundColor": "#9ff0e3ea",
-    "diffEditorGutter.insertedLineBackground": "#01121157",
-    "diffEditor.insertedLineBackground": "#01121157",
-    "diffEditor.insertedTextBackground": "#010808b9",
-    "diffEditor.insertedTextBorder": "#05151467",
-    "diffEditorGutter.removedLineBackground": "#2d0a12b4",
-    "diffEditor.removedLineBackground": "#0f0404",
-    "diffEditor.removedTextBorder": "#300e1622",
-    "diffEditor.removedTextBackground": "#20030cbb",
+    // "diffEditorGutter.insertedLineBackground": "#011c1e4f",
+    // "diffEditor.insertedLineBackground": "#05080b",
+    // "diffEditor.insertedTextBackground": "#051014",
+    // "diffEditor.insertedTextBorder": "#010b0f86",
+    // "diffEditor.removedLineBackground": "#0a070f",
+    // "diffEditor.removedTextBorder": "#21081cc6",
+    // "diffEditor.removedTextBackground": "#21081c84",
+    // "diffEditorGutter.removedLineBackground": "#38032b55",
+    "diffEditorGutter.insertedLineBackground": "#0a2129cc",
+    "diffEditor.insertedLineBackground": "#031013",
+    "diffEditor.insertedTextBackground": "#091e27",
+    "diffEditor.insertedTextBorder": "#03101333",
+    "diffEditor.removedLineBackground": "#0a0406",
+    "diffEditor.removedTextBorder": "#21081c46",
+    "diffEditor.removedTextBackground": "#21081c84",
+    "diffEditorGutter.removedLineBackground": "#38032b55",
     "terminal.ansiBlue": "#89b4fa",
     "terminal.foreground": "#aeaacceb",
     "terminal.ansiBlack": "#383d51c8",
@@ -53,13 +157,13 @@ export const expected = {
     "button.hoverBackground": "#c3bceaf8",
     "button.secondaryHoverBackground": "#0c0c13",
     "button.separator": "#584b7036",
-    "editorGroup.border": "#14151e86",
+    "editorGroup.border": "#000000AA",
     "editorPane.background": "#090910",
     "editorHoverWidget.background": "#090a0eec",
     "editorHoverWidget.foreground": "#d4edffb7",
     "editorHoverWidget.border": "#66748867",
     "editorHoverWidget.highlightForeground": "#96f1f6",
-    "editorHoverWidget.statusBarBackground": "#9fe5eecd",
+    "editorHoverWidget.statusBarBackground": "#41ffbcf2",
     "sash.hoverBorder": "#a7f3f1f0",
     "textLink.foreground": "#9ec2e6",
     "editorInlayHint.typeForeground": "#948be862",
@@ -69,7 +173,23 @@ export const expected = {
     "editorInlayHint.parameterBackground": "#6870a008",
     "editorInlayHint.parameterForeground": "#948be862",
     // "activityBarBadge.background": "#9095c0f7",
-    "extensionButton.prominentForeground": "#767b95ff",
-    "extensionButton.prominentBackground": "#e1e3e5ff",
+    "extensionButton.prominentForeground": "#000000",
+    "extensionButton.prominentBackground": "#e1e0eaea",
+    "extensionButton.foreground": "#000000dd",
+    "gitlens.gutterBackgroundColor": "#0d0c15a8",
+
+    "sideBar.border": "#000000AA",
+    "panel.border": "#000000AA",
+    "statusBarItem.offlineBackground": "#6c1717",
+    "statusBarItem.activeBackground": "#ffffff2e",
+    "statusBarItem.prominentBackground": "#00000080",
+    "statusBar.background": "#0c0c13",
+    "statusBar.noFolderBackground": "#0c0c13",
+    "statusBarItem.warningBackground": "#c38b3ce8",
+    "statusBar.debuggingBackground": "#41ffbcf2",
+    "multiDiffEditor.background": "#05050c",
+    "multiDiffEditor.border": "#4646684a",
+    "multiDiffEditor.headerBackground": "#0a0a16",
+    "editorGroupHeader.tabsBackground": "#08080c",
   },
 };

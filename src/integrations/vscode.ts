@@ -6,10 +6,23 @@
  */
 
 import * as fs from "node:fs";
+import { Color, oklch, toHex } from "../core/color";
 import { applyFiltersToTheme, type ThemeFilters } from "../filters";
 import type { ThemeDefinition, TokenAssignments } from "../themes/types";
-import { colorFactory, semanticFactory, strictColorFactory } from "../themes/types";
+import { colorFactory, strictColorFactory } from "../themes/types";
 import type { vscode } from "../types";
+
+/** Ensure every color value is a hex string (extraColors may hold Color instances). */
+function hexifyColors(
+  colors: Record<string, unknown>,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(colors)) {
+    if (value == null) continue;
+    out[key] = toHex(value);
+  }
+  return out;
+}
 
 // ============================================================================
 // VS Code Theme Output Types
@@ -136,10 +149,11 @@ function mergeTokenColors(
   return [...generated, ...filteredBase];
 }
 
-function tokenColor(scope: string, color: string, fontStyle?: string) {
+function tokenColor(scope: string | string[], color: string, fontStyle?: string) {
+  const scopes = Array.isArray(scope) ? scope : [scope];
   return {
-    name: scope,
-    scope: [scope],
+    name: scopes.join(", "),
+    scope: scopes,
     settings: { foreground: color, fontStyle },
   };
 }
@@ -342,7 +356,12 @@ function buildColors(
       "ui.overrides.sideBar.foreground",
       "ui.foregrounds.default",
     ),
-    "sideBar.border": c("ui.overrides.sideBar.border", "ui.borders.default"),
+    // Seams between workbench regions; see `ui.borders.seam`.
+    "sideBar.border": c(
+      "ui.overrides.sideBar.border",
+      "ui.borders.seam",
+      "ui.borders.default",
+    ),
     "sideBarSectionHeader.background": c(
       "ui.overrides.sideBar.sectionHeaderBackground",
       "ui.backgrounds.raised",
@@ -351,10 +370,18 @@ function buildColors(
       "ui.overrides.sideBar.sectionHeaderForeground",
       "ui.foregrounds.default",
     ),
-    "panel.border": c("ui.overrides.panel.border", "ui.borders.default"),
+    "panel.border": c(
+      "ui.overrides.panel.border",
+      "ui.borders.seam",
+      "ui.borders.default",
+    ),
     // "gauge.border": c("ui.borders.subtle"),
     "sash.hoverBorder": c("ui.borders.active"),
-    "editorGroup.border": c("ui.borders.disabled", "ui.borders.subtle"),
+    "editorGroup.border": c(
+      "ui.borders.seam",
+      "ui.borders.disabled",
+      "ui.borders.subtle",
+    ),
     // "composerPane.background": c("ui.backgrounds.surface"),
     "editor.compositionBorder": c("ui.borders.active"),
     "editorWidget.background": c(
@@ -369,11 +396,16 @@ function buildColors(
     "input.border": c("ui.overrides.input.border", "ui.borders.default"),
     "panelInput.border": c("ui.overrides.input.border", "ui.borders.default"),
 
+    // The diff gutter is a separate surface from the plain editor gutter: it
+    // marks changed lines inside a diff rather than against the working tree,
+    // so it tracks the diff wash instead of the gutter change markers.
     "diffEditorGutter.insertedLineBackground": c(
+      "ui.git.diff.gutter.background.added",
       "ui.overrides.editorGutter.addedBackground",
       "ui.git.added",
     ),
     "diffEditorGutter.removedLineBackground": c(
+      "ui.git.diff.gutter.background.deleted",
       "ui.overrides.editorGutter.deletedBackground",
       "ui.git.deleted",
     ),
@@ -438,6 +470,24 @@ function buildColors(
       "ui.overrides.statusBar.noFolderForeground",
       "ui.foregrounds.muted",
     ),
+    // Status bar items render as filled pills, so they need far more chroma than
+    // minted's status *foregrounds*, which are tuned as text on dark chrome.
+    // Inherit hue and alpha from the status token; re-target L/C for a fill.
+    "statusBarItem.warningBackground": (() => {
+      const warning = new Color(c("ui.status.warning.foreground")).oklch();
+      return oklch(0.677, 0.117, warning.h, warning.alpha).hexa();
+    })(),
+    // Offline is an error state, and error.listForeground already carries the
+    // right red hue and chroma — it only needs darkening to sit as a fill.
+    "statusBarItem.offlineBackground": new Color(
+      c("ui.error.listForeground", "ui.status.error.foreground"),
+    )
+      .lightness(0.352)
+      .hex(),
+    // Press and prominent states are achromatic scrims VS Code composites over
+    // whatever the status bar background is, so they carry no theme hue.
+    "statusBarItem.activeBackground": oklch(1, 0, 0, 0.18).hexa(),
+    "statusBarItem.prominentBackground": oklch(0, 0, 0, 0.502).hexa(),
 
     // ═══════════════════════════════════════════════════════════════════════
     // Tabs
@@ -571,9 +621,10 @@ function buildColors(
       "ui.overrides.extensionButton.prominentForeground",
       "ui.overrides.button.foreground",
     ),
+    // Falls back to button.background, not button.foreground: this is a fill.
     "extensionButton.prominentBackground": c(
       "ui.overrides.extensionButton.prominentBackground",
-      "ui.overrides.button.foreground",
+      "ui.overrides.button.background",
     ),
     "extensionButton.foreground": c(
       "ui.overrides.extensionButton.foreground",
@@ -807,6 +858,7 @@ function buildColors(
       "ui.git.added",
     ),
     "diffEditor.insertedTextBorder": c("ui.git.diff.border.added", "ui.git.added"),
+    "diffEditor.removedTextBorder": c("ui.git.diff.border.deleted", "ui.git.deleted"),
     "diffEditor.removedLineBackground": c(
       "ui.overrides.diffEditor.removedLineBackground",
       "ui.git.deleted",
@@ -815,6 +867,23 @@ function buildColors(
       "ui.overrides.diffEditor.diagonalFill",
       "ui.borders.subtle",
     ),
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // Multi-file Diff Editor
+    // ═══════════════════════════════════════════════════════════════════════
+    // The multi-diff view stacks per-file cards on a canvas, so the canvas sits
+    // deeper than the editor and each card header reads like an active tab.
+    "multiDiffEditor.background": c("ui.backgrounds.darker", "ui.backgrounds.base"),
+    "multiDiffEditor.headerBackground": c(
+      "ui.overrides.tabs.activeBackground",
+      "ui.backgrounds.raised",
+    ),
+    // Card divider: muted foreground faded into the base background, kept
+    // translucent so it separates cards without competing with diff colors.
+    "multiDiffEditor.border": new Color(c("ui.backgrounds.base"))
+      .mix(c("ui.foregrounds.muted"), 0.7)
+      .alpha(0.29)
+      .hexa(),
     "editorInlayHint.insertedTextBackground": c(
       "ui.overrides.diffEditor.insertedTextBackground",
       "ui.git.added",
@@ -988,6 +1057,12 @@ function buildColors(
       "ui.git.submodule",
       "ui.foregrounds.muted",
     ),
+    // GitLens blame overlay sits on the gutter, so lift the gutter halfway
+    // toward the raised surface and keep it translucent to read as an overlay.
+    "gitlens.gutterBackgroundColor": new Color(c("ui.editorGutter.background"))
+      .mix(c("ui.backgrounds.raised"), 0.5)
+      .alpha(0.659)
+      .hexa(),
 
     // ═══════════════════════════════════════════════════════════════════════
     // Cursor
@@ -1135,8 +1210,10 @@ function buildColors(
  */
 function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
   const c = colorFactory(t);
-  const _s = semanticFactory(t);
   const sc = strictColorFactory(t);
+  const semantic = t.semantic ?? {};
+  const sem = (key: string): string =>
+    toHex(semantic[key as keyof typeof semantic] ?? t.ui.foregrounds.default);
 
   // Build all colors using the flat c() approach with fallbacks
   const colors = buildColors(t, sc);
@@ -1147,10 +1224,10 @@ function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
     semanticHighlighting: t.semanticHighlighting !== false,
 
     // Editor colors - merged with extra colors (extraColors takes precedence)
-    colors: {
+    colors: hexifyColors({
       ...colors,
-      ...(t.extraColors ?? {}),
-    },
+      ...t.extraColors,
+    }),
 
     // TextMate scopes (for non-semantic highlighting)
     // Using broader selectors where possible - more specific ones only when color differs
@@ -1186,6 +1263,10 @@ function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
       tokenColor("constant", c("tokens.constants")),
       tokenColor("constant.numeric", c("tokens.literals.number")),
       tokenColor("constant.language", c("tokens.literals.boolean")),
+      tokenColor(
+        "constant.language.import-export-all",
+        sc("tokens.special.importAll", "tokens.meta.macro"),
+      ),
       tokenColor("quickInput.background", c("ui.backgrounds.surface")),
       tokenColor("quickInput.foreground", c("ui.foregrounds.default")),
       tokenColor("quickInput.focusBackground", c("ui.backgrounds.surface")),
@@ -1204,11 +1285,19 @@ function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
       tokenColor("keyword.control.loop", c("tokens.keywords.control")),
       tokenColor("keyword.control.flow", c("tokens.keywords.control")),
       tokenColor("keyword.control.import", c("tokens.keywords.import")),
-      tokenColor("keyword.control.export", c("tokens.keywords.import")),
+      tokenColor("keyword.control.export", c("tokens.keywords.control")),
+      // Generic storage + keyword.control base (user-tested pair). TextMate lets
+      // the more specific keyword.control.* rules above dim down from this.
+      tokenColor(["storage.type", "keyword.control"], c("tokens.storage.default")),
       tokenColor("keyword.directive", c("tokens.meta.macro")),
       tokenColor("keyword.directive.define", c("tokens.meta.macro")),
       tokenColor("keyword.operator", c("tokens.operators")),
       tokenColor("keyword.operator.logical", c("tokens.operators.logical")),
+      tokenColor(
+        ["keyword.operator.logical", "storage.type.function.arrow"],
+        c("tokens.operators.logical"),
+      ),
+      tokenColor("keyword.operator.namespace", c("tokens.types.namespace")),
       tokenColor("keyword.operator.assignment", c("tokens.operators.assignment")),
       tokenColor("keyword.operator.arithmetic", c("tokens.operators.arithmetic")),
       tokenColor("keyword.operator.comparison", c("tokens.operators.comparison")),
@@ -1218,6 +1307,10 @@ function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
       tokenColor("storage", c("tokens.storage")),
       tokenColor("storage.type", c("tokens.storage.type")),
       tokenColor("storage.type.function", c("tokens.keywords.declaration")),
+      tokenColor(
+        "storage.type.function.arrow",
+        c("tokens.operators.logical"),
+      ),
       tokenColor("storage.type.class", c("tokens.keywords.declaration")),
       tokenColor("storage.modifier", c("tokens.keywords.modifier")),
       tokenColor("storage.type.primitive", c("tokens.types.primitive")),
@@ -1359,28 +1452,42 @@ function generateVSCodeTheme(t: ThemeDefinition): VSCodeThemeFile {
     ],
 
     // Semantic token colors (VSCode's semantic highlighting)
+    // Semantic highlighting reads the theme's `semantic` map rather than the
+    // token tree directly. Both start from the same colors, but a scope like
+    // `string` can need one value as a TextMate scope and another as a semantic
+    // token, and only the semantic map can express that split.
     semanticTokenColors: {
-      // Base types → pull from tokens
-      comment: c("tokens.comments"),
-      string: c("tokens.strings"),
-      number: c("tokens.literals.number"),
-      regexp: c("tokens.literals.regex"),
-      keyword: c("tokens.keywords.default"),
-      operator: c("tokens.operators.default"),
-      variable: c("tokens.variables.default"),
-      parameter: c("tokens.variables.parameter"),
-      property: c("tokens.variables.property"),
-      function: c("tokens.functions.default"),
-      method: c("tokens.functions.method"),
-      class: c("tokens.types.class"),
-      interface: c("tokens.types.interface"),
-      enum: c("tokens.types.enum"),
-      enumMember: c("tokens.constants.default"),
-      type: c("tokens.types.default"),
-      typeParameter: c("tokens.types.typeParameter"),
-      namespace: c("tokens.types.namespace"),
-      decorator: c("tokens.meta.decorator"),
-      macro: c("tokens.meta.macro"),
+      comment: sem("comment"),
+      string: sem("string"),
+      number: sem("number"),
+      regexp: sem("regexp"),
+      keyword: sem("keyword"),
+      operator: sem("operator"),
+      variable: sem("variable"),
+      parameter: sem("parameter"),
+      property: sem("property"),
+      function: sem("function"),
+      "function.declaration": sem("function.declaration"),
+      "function.readonly": sem("function.readonly"),
+      method: sem("method"),
+      class: sem("class"),
+      interface: sem("interface"),
+      enum: sem("enum"),
+      "enum.defaultLibrary": sem("enum.defaultLibrary"),
+      enumMember: sem("enumMember"),
+      type: sem("type"),
+      typeParameter: sem("typeParameter"),
+      namespace: sem("namespace"),
+      decorator: sem("decorator"),
+      macro: sem("macro"),
+      const: sem("const"),
+      punctuation: sem("punctuation"),
+      "struct.defaultLibrary": sem("struct.defaultLibrary"),
+
+      // Modifier wildcards (user-tested in settings.json)
+      "*.namespace": sem("*.namespace"),
+      "*.declaration": sem("*.declaration"),
+      "*.library": sem("*.library"),
 
       // Modifiers (if defined)
       ...(t.modifiers?.deprecated?.global && {
