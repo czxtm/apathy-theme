@@ -135,6 +135,14 @@ export interface ThemeStyleContent {
   "editor.foreground"?: string | null;
   "editor.gutter.background"?: string | null;
   "editor.highlighted_line.background"?: string | null;
+  /**
+   * Hollow (outline) style for added diff hunks when `git.hunk_style` is
+   * `staged_hollow` / `unstaged_hollow`.
+   */
+  "editor.diff_hunk.added.hollow_background"?: string | null;
+  "editor.diff_hunk.added.hollow_border"?: string | null;
+  "editor.diff_hunk.deleted.hollow_background"?: string | null;
+  "editor.diff_hunk.deleted.hollow_border"?: string | null;
   "editor.indent_guide"?: string | null;
   "editor.indent_guide_active"?: string | null;
   /**
@@ -514,7 +522,7 @@ export interface HighlightStyleContent {
   [k: string]: unknown;
 }
 
-export interface ZedThemeStyle extends ThemeStyleContent {}
+export interface ZedThemeStyle extends ThemeStyleContent { }
 
 export interface ZedTheme {
   name: string;
@@ -771,6 +779,36 @@ function buildStyle(
   const gitIgnored = c("ui.git.ignored", "ui.foregrounds.muted");
   const gitConflict = c("ui.git.conflict", "ui.status.error.foreground");
 
+  // Hollow diff hunks (Zed `git.hunk_style: *_hollow`): same RGB, stepped alphas.
+  // RGB is derived — not a new theme token — so hunk chrome tracks existing
+  // git/selection colors instead of freezing another hex in minted.
+  // Added: word-added highlight nudged toward collaborator teal (mix 0.6).
+  // Deleted: error wash nudged toward strong word-highlight (mix 0.33).
+  const hollowAddedRgb = new Color(
+    c("ui.git.wordAdded", "ui.git.added", "ui.status.success.foreground"),
+  ).mix(
+    c(
+      "ui.selection.collaboratorBackground",
+      "ui.selection.background",
+      "ui.backgrounds.raised",
+    ),
+    0.6,
+  );
+  const hollowDeletedRgb = new Color(
+    c("ui.status.error.background", "ui.git.deleted"),
+  ).mix(
+    c(
+      "ui.highlights.word.backgroundStrong",
+      "ui.highlights.word.background",
+      "ui.selection.background",
+    ),
+    0.33,
+  );
+  const hollowAddedBg = hollowAddedRgb.alpha(12 / 255).hexa();
+  const hollowAddedBorder = hollowAddedRgb.alpha(60 / 255).hexa();
+  const hollowDeletedBg = hollowDeletedRgb.alpha(26 / 255).hexa();
+  const hollowDeletedBorder = hollowDeletedRgb.alpha(90 / 255).hexa();
+
   // Terminal colors
   const terminalBg = c(
     "ui.overrides.terminal.background",
@@ -879,6 +917,11 @@ function buildStyle(
     "ui.backgrounds.raised",
   );
   const wordHighlightStrong = c(
+    "ui.highlights.word.backgroundStrong",
+    "ui.selection.background",
+  );
+  const searchMatch = c(
+    "ui.highlights.findMatch.background",
     "ui.highlights.word.backgroundStrong",
     "ui.selection.background",
   );
@@ -1195,7 +1238,7 @@ function buildStyle(
     "tab_bar.background": tabBarBg,
     "tab.inactive_background": tabBg,
     "tab.active_background": tabActiveBg,
-    "search.match_background": wordHighlightStrong,
+    "search.match_background": searchMatch,
     "panel.background": ALPHA(panelBg),
     "panel.overlay_background": c(
       "ui.backgrounds.overlay",
@@ -1318,6 +1361,10 @@ function buildStyle(
     ),
 
     // Version Control
+    "editor.diff_hunk.added.hollow_background": hollowAddedBg,
+    "editor.diff_hunk.added.hollow_border": hollowAddedBorder,
+    "editor.diff_hunk.deleted.hollow_background": hollowDeletedBg,
+    "editor.diff_hunk.deleted.hollow_border": hollowDeletedBorder,
     "version_control.added": gitAdded,
     "version_control.modified": gitModified,
     "version_control.deleted": gitDeleted,
@@ -1354,7 +1401,11 @@ function buildStyle(
       "ui.status.success.background",
     ),
     "created.border": c("ui.status.created.border", "ui.status.success.border"),
-    deleted: c("ui.git.files.foreground.deleted", "ui.status.error.foreground"),
+    deleted: c(
+      "ui.status.deleted.foreground",
+      "ui.git.files.foreground.deleted",
+      "ui.status.error.foreground",
+    ),
     "deleted.background": c(
       "ui.git.files.foreground.added",
       "ui.git.diff.background.deleted",
@@ -1426,7 +1477,7 @@ function buildStyle(
 
     players,
     syntax,
-    "search.active_match_background": wordHighlightStrong,
+    "search.active_match_background": searchMatch,
   };
 }
 
@@ -1461,15 +1512,15 @@ export function mapZed(
       : applySaturationCap(rawStyle, options.maxSaturation);
   const style =
     options.redMaxSaturation === undefined &&
-    options.redMinLightness === undefined
+      options.redMinLightness === undefined
       ? saturatedStyle
       : applyHueBandCap(
-          saturatedStyle,
-          options.redHueCenter ?? 0,
-          options.redHueWindow ?? 28,
-          options.redMaxSaturation,
-          options.redMinLightness,
-        );
+        saturatedStyle,
+        options.redHueCenter ?? 0,
+        options.redHueWindow ?? 28,
+        options.redMaxSaturation,
+        options.redMinLightness,
+      );
 
   // Construct the theme file
   const themeFile: ZedThemeFile = {

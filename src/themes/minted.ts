@@ -25,20 +25,25 @@ const hue = {
     removedTextBackground: 3.3,
     terminalBrightRed: 5.8,
     removedBackground: 6,
+    method: 6.9,
     diffDeleted: 8.2,
     diffDeletedBorder: 8.3,
     terminalRed: 8.6,
     removedGutter: 9.8,
     terminalMagenta: 11.9,
+    findMatch: 16.8,
     terminalWhite: 17.5,
     functionWarm: 18,
     removedLine: 20.9,
     flamingo: 24,
+    diffRemovedWash: 354.3,
     errorBackground: 358,
     error: 359,
   },
   amber: {
+    semanticMacro: 39.5,
     conflictBackground: 45.2,
+    semanticConst: 47,
     conflictTheirs: 102.2,
     warningBackground: 74,
     warning: 76,
@@ -57,12 +62,14 @@ const hue = {
     terminalBrightGreen: 162.8,
     paletteMint: 166.1,
     textAccent: 168,
+    semanticString: 157,
     gitUntracked: 170.5,
-    versionControlAdded: 182,
+    versionControlAdded: 228.4,
     gitLensAdded: 183.3,
     iconForeground: 185,
   },
   cyan: {
+    semanticFunctionDeclaration: 181.5,
     diffLine: 189.7,
     diffBorder: 190.2,
     gitDiffAdded: 190.4,
@@ -72,11 +79,12 @@ const hue = {
     hoverHighlight: 200.2,
     paletteCyan: 201,
     functionDeclaration: 202.8,
-    hoverStatusBar: 206,
     modified: 208,
     terminalCyan: 210.3,
+    diffAddedWash: 212.3,
     terminalBrightBlue: 213.7,
     literal: 225.9,
+    diffAddedMark: 226.2,
     collaborator: 227,
     editorWidgetForeground: 239.2,
   },
@@ -84,6 +92,7 @@ const hue = {
     conflictOurs: 244.2,
     link: 248.6,
     paletteBlue: 248.7,
+    statusCreated: 250.4,
     findMatch: 256,
     hoverBorder: 257.3,
     wordAdded: 258,
@@ -98,43 +107,55 @@ const hue = {
     info: 270,
     gitModified: 271,
     infoBackground: 273,
+    identifier: 273,
     keyword: 273.1,
     terminalBrightBlack: 273.3,
+    semanticKeyword: 273.5,
     terminalBlack: 273.6,
     widgetBackground: 273.9,
     editorForeground: 274,
     stageModified: 275.4,
     inlineHintBackground: 276.4,
+    keywordControl: 276.8,
+    semanticType: 277.9,
     textSubtle: 278,
+    statusModified: 278.1,
+    semanticVariable: 278.3,
     paletteViolet: 278.9,
     border: 279,
     badge: 279.4,
     borderMuted: 279.7,
+    semanticFunction: 279.7,
     neutral: 280,
     variable: 280.1,
-    type: 280.9,
     softPurple: 281,
     meta: 281.4,
     buttonForeground: 281.7,
+    semanticParameter: 281.8,
     scrollbar: 282,
     renamed: 282.7,
     indentGuide: 283,
     label: 283.3,
+    namespace: 283.6,
     variableZed: 283.9,
     ruler: 284,
     pane: 284.3,
     uiMuted: 285,
+    punctuation: 285.3,
     activeLine: 286,
+    semanticProperty: 286.4,
     inlayHintForeground: 286.7,
     accent: 287,
     primitive: 287.1,
-    property: 287.9,
+    functionCall: 287.3,
     subtleSelected: 288,
     activeSelection: 290,
     button: 290.2,
+    semanticLibrary: 290.6,
     terminalForeground: 290.6,
     buttonHover: 291.9,
     punctuationDefinition: 292,
+    inactiveIndentGuide: 292,
     element: 295,
     buttonBorder: 298.9,
   },
@@ -143,9 +164,15 @@ const hue = {
     buttonSecondaryForeground: 302.2,
     hint: 303,
     hintBackground: 305,
+    semanticEnumLibrary: 305.5,
+    semanticOperator: 312,
     macro: 316.9,
+    statusDeleted: 333,
+    diffRemovedMark: 335.9,
     title: 336.2,
+    logicalOperator: 336.3,
     terminalBrightMagenta: 337.6,
+    diffRemovedGutter: 340.4,
   },
 } as const;
 
@@ -193,11 +220,11 @@ const statusTones = {
     oklch(0.347, 0.026, hue.amber.warningBackground).alpha(0.3),
   ),
   created: statusTone(
-    oklch(0.915, 0.098, hue.green.created),
+    oklch(0.795, 0.047, hue.blue.statusCreated).alpha(0.925),
     oklch(0.331, 0.032, hue.green.created).alpha(0.28),
   ),
   modified: statusTone(
-    oklch(0.914, 0.041, hue.cyan.modified),
+    oklch(0.709, 0.128, hue.violet.statusModified),
     oklch(0.347, 0.026, hue.amber.warningBackground).alpha(0.3),
     oklch(0.891, 0.041, hue.amber.warning).alpha(0.91),
   ),
@@ -216,6 +243,9 @@ const syntax: SlimThemeDefinition["syntax"] = {
   },
   operators: {
     default: oklch(0.742, 0.014, hue.amber.operator),
+    // `&&`, `||`, and `=>` redirect control flow, so they get a saturated
+    // magenta instead of the neutral operator gray.
+    logical: oklch(0.569, 0.175, hue.magenta.logicalOperator).alpha(0.894),
   },
   literals: {
     default: oklch(0.778, 0.082, hue.cyan.literal),
@@ -227,16 +257,22 @@ const syntax: SlimThemeDefinition["syntax"] = {
     regex: mp.peach,
   },
   keywords: {
+    // Lightness ladder on one hue: import reads dimmest, control sits above it,
+    // and the generic storage/keyword rule below is the bright base both dim from.
     default: oklch(0.462, 0.079, hue.violet.keyword),
+    control: oklch(0.517, 0.097, hue.violet.keywordControl),
+    import: oklch(0.465, 0.088, hue.violet.keywordControl),
     operator: oklch(0.742, 0.014, hue.amber.operator),
   },
+  // Identifiers share one hue and step down in lightness: plain references
+  // (`other`) brightest, then variables, types, and properties dimmest.
   variables: {
-    default: oklch(0.589, 0.075, hue.violet.variableZed),
+    default: oklch(0.717, 0.068, hue.violet.identifier),
     local: oklch(0.589, 0.075, hue.violet.variableZed),
     parameter: oklch(0.589, 0.075, hue.violet.variableZed),
-    property: oklch(0.617, 0.06, hue.violet.property).alpha(0.8),
+    property: oklch(0.499, 0.065, hue.violet.identifier).alpha(0.867),
     global: oklch(0.589, 0.075, hue.violet.variableZed),
-    other: mp.flatwhite.alpha(0.98),
+    other: oklch(0.778, 0.032, hue.violet.identifier),
   },
   constants: {
     default: oklch(0.778, 0.082, hue.cyan.literal),
@@ -247,21 +283,23 @@ const syntax: SlimThemeDefinition["syntax"] = {
   functions: {
     default: oklch(0.88, 0.042, hue.red.functionWarm),
     declaration: oklch(0.942, 0.048, hue.cyan.functionDeclaration),
-    call: oklch(0.88, 0.042, hue.red.functionWarm),
-    method: oklch(0.88, 0.042, hue.red.functionWarm),
+    // Calls move to violet so they separate from the warm default/constructor
+    // family; methods stay warm but sit a step below `default`.
+    call: oklch(0.697, 0.127, hue.violet.functionCall),
+    method: oklch(0.765, 0.043, hue.red.method),
     builtin: oklch(0.437, 0.089, hue.violet.primitive),
   },
   types: {
-    default: oklch(0.7, 0.079, hue.violet.type),
+    default: oklch(0.666, 0.05, hue.violet.identifier).alpha(0.933),
     primitive: oklch(0.437, 0.089, hue.violet.primitive),
     class: oklch(0.88, 0.042, hue.red.functionWarm),
     interface: oklch(0.88, 0.042, hue.red.functionWarm),
     enum: mp.slate,
     typeParameter: oklch(0.88, 0.042, hue.red.functionWarm),
-    namespace: oklch(0.88, 0.042, hue.red.functionWarm),
+    namespace: oklch(0.551, 0.076, hue.violet.namespace).alpha(0.71),
   },
   punctuation: {
-    default: mp.mist.alpha(0.76),
+    default: oklch(0.642, 0.039, hue.violet.punctuation).alpha(0.71),
     definition: oklch(0.355, 0.03, hue.violet.punctuationDefinition).alpha(0.82),
     delimiter: mp.charcoal,
     bracket: mp.charcoal,
@@ -276,17 +314,26 @@ const syntax: SlimThemeDefinition["syntax"] = {
     tag: mp.gray1,
   },
   storage: {
-    default: mp.bluegray,
+    // Bright base for the generic `storage` + `keyword.control` rule; the more
+    // specific storage.type keeps the dimmer slate so declarations stay quiet.
+    default: oklch(0.817, 0.091, hue.violet.keywordControl),
     type: mp.bluegray,
   },
   special: {
     jsxClass: mp.blush,
+    // The `*` in `import * as ns`: macro hue, lifted and softened so it reads
+    // at punctuation weight next to the dim import keyword.
+    importAll: oklch(0.749, 0.208, hue.magenta.macro).alpha(0.812),
   },
 };
 
 // ============================================================================
 // Core Anchors
 // ============================================================================
+
+// Pure black. Used where a surface should read as a gap (seams) or where text
+// sits on a near-white fill and needs full contrast.
+const ink = oklch(0, 0, 0);
 
 const overlay = mp.charcoal
   .set({
@@ -329,6 +376,11 @@ const borders: UserInterface<ColorLike>["borders"] = {
   active: oklch(0.9142, 0.0747, hue.cyan.activeBorder).alpha(0.941),
   subtle: oklch(0.199, 0.018, hue.violet.neutral).alpha(0.9),
   separator: mp.mist.alpha(0.1),
+  // Pane seams recede instead of drawing a line: pure black over minted's
+  // near-black surfaces reads as a gap between panes, leaving the tinted
+  // borders above for component chrome. The sideBar/panel components leave
+  // `border` unset so this applies to them.
+  seam: ink.alpha(0.667),
   disabled: oklch(0.199, 0.0181, hue.violet.borderMuted).alpha(0.525),
   transparent: oklch(0.199, 0.018, hue.violet.neutral).alpha(0.33),
 };
@@ -396,6 +448,27 @@ const git = (() => {
     insertedTextBorder: oklch(0.1809, 0.0228, hue.cyan.diffBorder).alpha(0.404),
     removedTextBorder: oklch(0.223, 0.056, hue.red.diffDeletedBorder).alpha(0.133),
   };
+  // Diff washes for the side-by-side editor. Each side has a dark `wash` for
+  // whole changed lines and a brighter `mark` for word-level changes. Borders
+  // and gutters reuse one of those tones at another alpha so every diff layer
+  // stays in its side's color family; only the removed gutter gets its own,
+  // more saturated tone so deletions stay visible in a 3px strip.
+  const diffwash = (() => {
+    const addedWash = oklch(0.161, 0.022, hue.cyan.diffAddedWash);
+    const addedMark = oklch(0.228, 0.032, hue.cyan.diffAddedMark);
+    const removedWash = oklch(0.12, 0.016, hue.red.diffRemovedWash);
+    const removedMark = oklch(0.187, 0.054, hue.magenta.diffRemovedMark);
+    return {
+      addedLine: addedWash,
+      addedBorder: addedWash.alpha(0.2),
+      addedText: addedMark,
+      addedGutter: addedMark.alpha(0.8),
+      removedLine: removedWash,
+      removedText: removedMark.alpha(0.518),
+      removedBorder: removedMark.alpha(0.275),
+      removedGutter: oklch(0.234, 0.095, hue.magenta.diffRemovedGutter).alpha(0.333),
+    };
+  })();
   const filesForeground = {
     base: oklch(0.473, 0.046, hue.violet.gitFileBase).alpha(0.79),
     modified: oklch(0.627, 0.076, hue.violet.gitModified),
@@ -417,6 +490,7 @@ const git = (() => {
     diffeditorborder,
     gutterbg,
     border,
+    diffwash,
   };
 })();
 
@@ -443,6 +517,13 @@ const ui: UserInterface<ColorLike> = {
     hint: statusTones.hint,
     created: statusTones.created,
     modified: statusTones.modified,
+    // Deleted as a status (Zed's `deleted`) is softer than the file-decoration
+    // red in `git.files`, so it can sit beside created/modified without
+    // reading as an error. It keeps the error wash as its background.
+    deleted: statusTone(
+      oklch(0.708, 0.09, hue.magenta.statusDeleted).alpha(0.675),
+      statusTones.error.background,
+    ),
     conflict: statusTone(
       oklch(0.282, 0.039, hue.amber.conflictTheirs).alpha(0.706),
       oklch(0.365, 0.08, hue.amber.conflictBackground).alpha(0.918),
@@ -468,6 +549,11 @@ const ui: UserInterface<ColorLike> = {
     activeLine: {
       background: oklch(0.22, 0.052, hue.violet.activeLine).alpha(0.33),
     },
+    // Search hits use a hot coral so they stand apart from the muted violet
+    // document highlights they used to share.
+    findMatch: {
+      background: oklch(0.665, 0.202, hue.red.findMatch).alpha(0.671),
+    },
   },
   indentGuide: {
     background: oklch(0.19, 0.03, hue.violet.indentGuide).alpha(0.8),
@@ -484,14 +570,17 @@ const ui: UserInterface<ColorLike> = {
     activeForeground: mp.lineNumberActiveFg,
   },
   elements: {
-    background: oklch(0.216, 0.037, hue.violet.element),
+    background: mp.deepNight.render(),
+    // background: oklch(0.216, 0.037, hue.violet.element),
     border: mp.hoverBorder,
     foreground: mp.hoverFg,
     hover: {
       foreground: oklch(0.903, 0.0873, hue.cyan.hoverHighlight),
     },
+    // The vivid mint fill shared by the debugging status bar and the hover
+    // widget's status strip.
     active: {
-      background: oklch(0.8786, 0.0707, hue.cyan.hoverStatusBar).alpha(0.804),
+      background: mp.debuggingBg,
     },
     selected: {
       background: oklch(0.269, 0.057, hue.violet.scrollbar).alpha(0.67),
@@ -499,7 +588,7 @@ const ui: UserInterface<ColorLike> = {
   },
 
   git: {
-    added: oklch(0.577, 0.063, hue.green.versionControlAdded).alpha(0.27),
+    added: oklch(0.92, 0.036, hue.green.versionControlAdded).alpha(0.69),
     modified: git.status.modified,
     deleted: mp.deletedRose.alpha(0.3),
     wordAdded: oklch(0.45, 0.07, hue.blue.wordAdded).alpha(0.21),
@@ -529,8 +618,8 @@ const ui: UserInterface<ColorLike> = {
         deleted: mp.deletedRose.alpha(0.3),
       },
       border: {
-        added: git.diffeditorborder.insertedTextBorder,
-        deleted: git.diffeditorborder.removedTextBorder,
+        added: git.diffwash.addedBorder,
+        deleted: git.diffwash.removedBorder,
       },
       wordHighlight: {
         added: git.gutterbg.modifiedLine,
@@ -545,8 +634,8 @@ const ui: UserInterface<ColorLike> = {
       },
       gutter: {
         background: {
-          added: git.gutterbg.added,
-          deleted: git.gutterbg.deleted,
+          added: git.diffwash.addedGutter,
+          deleted: git.diffwash.removedGutter,
           modified: git.gutterbg.modified,
         },
       },
@@ -636,6 +725,8 @@ const ui: UserInterface<ColorLike> = {
 // Components
 // ============================================================================
 
+const buttonFill = oklch(0.7943, 0.0408, hue.violet.button);
+
 const components = {
   editor: {
     background: oklch(0.143, 0.013, hue.violet.uiMuted).alpha(0.8),
@@ -697,14 +788,12 @@ const components = {
   sideBar: {
     background: mp.midnightSlightlyDark,
     foreground: mix(mp.mist.alpha(0.76), mp.midnight, 0.2),
-    border: ui.borders.default,
     sectionHeaderBackground: mp.midnight,
     sectionHeaderForeground: mp.mist.alpha(0.76),
   },
   panel: {
     background: darken(ui.backgrounds.base, 0.05),
     foreground: mp.mist.alpha(0.76),
-    border: ui.borders.default,
     titleActiveForeground: mp.mist.alpha(0.76),
     titleInactiveForeground: mp.mist.alpha(0.76),
     titleActiveBorder: mp.steel,
@@ -734,6 +823,10 @@ const components = {
     unfocusedActiveForeground: mp.mist.alpha(0.76),
     modifiedBorder: mp.peach,
   },
+  // The tab strip sits flush with the window base, below the tabs themselves.
+  editorGroupHeader: {
+    tabsBackground: ui.backgrounds.base,
+  },
   list: {
     activeSelectionBackground: mp.midnight,
     activeSelectionForeground: mp.mist.alpha(0.76),
@@ -752,7 +845,7 @@ const components = {
     border: ui.borders.subtle,
   },
   button: {
-    background: oklch(0.7943, 0.0408, hue.violet.button),
+    background: buttonFill,
     foreground: oklch(0.1549, 0.0337, hue.violet.buttonForeground),
     hoverBackground: oklch(0.8162, 0.0645, hue.violet.buttonHover).alpha(0.973),
     secondaryBackground: oklch(0.2314, 0.0568, hue.violet.softPurple),
@@ -765,9 +858,12 @@ const components = {
     border: oklch(0.4099, 0.0118, hue.violet.buttonBorder).alpha(0.471),
     secondaryBorder: oklch(0.4099, 0.0118, hue.violet.buttonBorder).alpha(0.471),
   },
+  // The prominent extension button ("Install") is the primary button fill
+  // lifted toward white and nearly desaturated, so its label needs pure ink.
   extensionButton: {
-    prominentForeground: mp.mist,
-    prominentBackground: mp.white,
+    prominentBackground: buttonFill.lighter(0.56).desaturate(0.65).alpha(0.918),
+    prominentForeground: ink,
+    foreground: ink.alpha(0.867),
   },
   dropdown: {
     background: mp.midnight,
@@ -801,7 +897,7 @@ const components = {
   },
   terminal: {
     background: Color.create(ui.backgrounds.darker).set({ c: (c) => c * 0.8 }),
-    foreground: oklch(0.7526, 0.0486, hue.violet.terminalForeground).alpha(0.922),
+    foreground: oklch(0.684, 0.059, hue.violet.terminalForeground).alpha(0.898),
     border: mix(ui.backgrounds.darker, mp.steel, 0.1),
     cursorForeground: mp.mist.alpha(0.76),
     selectionBackground: l10(mp.midnight),
@@ -839,11 +935,11 @@ const components = {
     titleForeground: mp.mist.alpha(0.76),
   },
   diffEditor: {
-    insertedTextBackground: git.gutterbg.modifiedLine,
-    removedTextBackground: oklch(0.12, 0.01, hue.red.removedBackground),
-    insertedLineBackground: git.gutterbg.insertedLine,
-    removedLineBackground: oklch(0.12, 0.01, hue.red.removedBackground),
-    insertedTextBorder: git.diffeditorborder.insertedTextBorder,
+    insertedTextBackground: git.diffwash.addedText,
+    removedTextBackground: git.diffwash.removedText,
+    insertedLineBackground: git.diffwash.addedLine,
+    removedLineBackground: git.diffwash.removedLine,
+    insertedTextBorder: git.diffwash.addedBorder,
     diagonalFill: mp.gold,
   },
   merge: (() => {
@@ -894,6 +990,36 @@ const mintedSource = {
     },
   },
 
+  // Semantic highlighting is language-aware, so minted pushes it further than
+  // the TextMate scopes: brighter and more separated by kind, since the editor
+  // knows a `const` from a `let`. Anything not listed here falls back to the
+  // matching token, keeping the two layers in sync by default.
+  semantic: {
+    keyword: oklch(0.639, 0.101, hue.violet.semanticKeyword).alpha(0.929),
+    punctuation: oklch(0.596, 0.123, hue.violet.semanticKeyword).alpha(0.682),
+    operator: oklch(0.65, 0.199, hue.magenta.semanticOperator),
+    macro: oklch(0.849, 0.085, hue.amber.semanticMacro),
+    const: oklch(0.79, 0.123, hue.amber.semanticConst),
+    string: oklch(0.795, 0.044, hue.green.semanticString),
+    variable: oklch(0.835, 0.055, hue.violet.semanticVariable).alpha(0.871),
+    parameter: oklch(0.731, 0.074, hue.violet.semanticParameter),
+    property: oklch(0.672, 0.048, hue.violet.semanticProperty).alpha(0.851),
+    function: oklch(0.852, 0.074, hue.violet.semanticFunction),
+    "function.declaration": oklch(
+      0.952,
+      0.069,
+      hue.cyan.semanticFunctionDeclaration,
+    ),
+    enum: oklch(0.801, 0.043, hue.violet.semanticType),
+    "*.namespace": oklch(0.801, 0.043, hue.violet.semanticType),
+    "*.declaration": oklch(0.801, 0.043, hue.violet.semanticType),
+    "*.library": oklch(0.869, 0.048, hue.violet.semanticLibrary),
+    "enum.defaultLibrary": oklch(0.831, 0.106, hue.magenta.semanticEnumLibrary),
+    // Standard-library structs stay neutral so user-defined types read as the
+    // colored ones.
+    "struct.defaultLibrary": oklch(0.531, 0, 0),
+  },
+
   modifiers: {
     [SemanticTokenModifier.documentation]: {
       global: { foreground: mp.charcoal.render(), fontStyle: "italic" },
@@ -934,12 +1060,16 @@ const mintedSource = {
     "statusBar.debuggingForeground": mp.debuggingFg.render(),
     "statusBar.debuggingBorder": mp.debuggingBorder.render(),
     "tab.border": mp.tabBorder.render(),
-    "editorGroupHeader.tabsBackground": mp.black.render(),
     "button.border": components.button.border,
     "button.separator": mp.buttonSeparator.render(),
     "tree.indentGuidesStroke": Color.create(ui.indentGuide.activeBackground).render(),
-    "tree.inactiveIndentGuidesStroke": oklch(0.19, 0.02, hue.violet.neutral)
-      .alpha(0.87)
+    "tree.inactiveIndentGuidesStroke": oklch(0.217, 0.023, hue.violet.inactiveIndentGuide)
+      .alpha(0.557)
+      .render(),
+    // Brighter than the shared ui.overrides.terminal.foreground, which Zed pins
+    // to the dimmer value; same hue so the two editors read as one terminal.
+    "terminal.foreground": oklch(0.753, 0.049, hue.violet.terminalForeground)
+      .alpha(0.922)
       .render(),
     "settings.headerForeground": mp.settingsHeaderFg.render(),
     "settings.textInputBackground": mp.settingsInputBg.render(),
@@ -967,28 +1097,7 @@ const mintedSource = {
     )
       .alpha(0.918)
       .render(),
-    "diffEditorGutter.insertedLineBackground": git.gutterbg.insertedLine,
-    "diffEditor.insertedLineBackground": components.diffEditor.insertedLineBackground,
-    "diffEditor.insertedTextBackground": components.diffEditor.insertedTextBackground,
-    "diffEditor.insertedTextBorder": components.diffEditor.insertedTextBorder,
-    "diffEditorGutter.removedLineBackground": oklch(0.209, 0.058, hue.red.removedGutter)
-      .alpha(0.706)
-      .render(),
-    "diffEditor.removedLineBackground": oklch(
-      0.128,
-      0.024,
-      hue.red.removedLine,
-    ).render(),
-    "diffEditor.removedTextBorder": oklch(0.223, 0.056, hue.red.diffDeletedBorder)
-      .alpha(0.133)
-      .render(),
-    "diffEditor.removedTextBackground": oklch(
-      0.166,
-      0.054,
-      hue.red.removedTextBackground,
-    )
-      .alpha(0.733)
-      .render(),
+    "element.background": mp.deepNight.render(),
   },
 
   ui,
