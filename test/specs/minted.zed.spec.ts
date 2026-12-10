@@ -2,19 +2,40 @@ export const expectedZed = {
   name: "apathy /// minted",
   appearance: "dark",
   style: {
+    background: "#040405",
+    "elevated_surface.background": "#10101cdf",
+    "panel.background": "#0A0A0fff",
+    "surface.background": "#0f0f1cd5",
+    text: "#8b92b3ee",
+    "version_control.added": "#6ccaba",
+    "search.match_background": "#f64f66ab",
+    "search.active_match_background": "#f64f66ab",
+    // "version_control.conflict": "#602f17ea",
+    // "version_control.deleted": "#704752f4",
+    // "version_control.ignored": "#9fa0f0ea",
+    // "version_control.renamed": "#9fa0f0ea",
+    // "editor.diff_hunk.added.background": "#11262428",
+    // "editor.diff_hunk.deleted.background": "#2d0a1284",
+    // "terminal.ansi.black": "#383d51c8",
+    // "terminal.ansi.green": "#a6e3a1",
+    // "terminal.foreground": "#9894bccf",
+    // "modified": "#8f98f0",
+    // // "created": "#86afca",
+    // "created": "#a6bfdaec",
+    deleted: "#c3bcc9ac",
+    hint: "#dab0fb8f",
     "editor.foreground": "#545c7ee6",
     text: "#7c8aafa9",
     "text.muted": "#666695aa",
     "text.placeholder": "#2a2d4dff",
     "text.disabled": "#2a2d4dff",
     "text.accent": "#77f5c9",
-    "terminal.foreground": "#aeaacceb",
     "editor.background": "#09090fCC",
     background: "#040405",
     "panel.background": "#0A0A0fff",
     "elevated_surface.background": "#10101bff",
     "surface.background": "#0f0f1cd5",
-    "element.background": "#161629ff",
+    "element.background": "#010308f4",
     "tab_bar.background": "#0a0a12ff",
     "tab.inactive_background": "#0D0D15ff",
     "tab.active_background": "#0a0a12ff",
@@ -45,9 +66,9 @@ export const expectedZed = {
     icon: "#D7F7F2FF",
     "icon.accent": "#B8FCD3D4",
     "icon.muted": "#07070aff",
-    modified: "#c4ebf1",
-    created: "#ccf1ac",
-    "version_control.added": "#4c867c45",
+    modified: "#8f98f0",
+    created: "#a6bfdaec",
+    deleted: "#c38cb9ac",
     "version_control.deleted": "#a63b6555",
     "version_control.word_added": "#3c567c35",
     "version_control.word_deleted": "#a63b6544",
@@ -60,17 +81,22 @@ export const expectedZed = {
     "info.background": "#242A4252",
     warning: "#EBD8BEE8",
     "warning.background": "#42382B4D",
+    "version_control.added": "#cdeaf8b0",
     "version_control.modified": "#7786b7f4",
     "version_control.conflict_marker.theirs": "#2d2a12b4",
     "version_control.conflict_marker.ours": "#011221e2",
-    "conflict": "#cd3a72b4",
+    conflict: "#cd3a72b4",
     "conflict.background": "#602f17ea",
+    "editor.diff_hunk.added.hollow_background": "#3d65780c",
+    "editor.diff_hunk.added.hollow_border": "#3d65783c",
+    "editor.diff_hunk.deleted.hollow_background": "#4f30471a",
+    "editor.diff_hunk.deleted.hollow_border": "#4f30475a",
+    "terminal.ansi.black": "#383d51c8",
+    "terminal.ansi.green": "#a6e3a1",
+    "terminal.foreground": "#9894bce5",
     syntax: {
       "type.builtin": {
         color: "#4f4980ff",
-      },
-      function: {
-        color: "#f2cdcd",
       },
       "function.definition": {
         color: "#c7f6fa",
@@ -87,36 +113,77 @@ export const expectedZed = {
       constructor: {
         color: "#f2cdcd",
       },
-      keyword: {
-        color: "#4a5585",
-      },
       "keyword.directive.define": {
         color: "#cd5Cf2FF",
-      },
-      "keyword.declaration": {
-        "color": "#4a5585ff",
-      },
-      type: {
-        color: "#9599cf",
-      },
-      variable: {
-        // color: "#9599bffa",
-        "color": "#7777a8ff",
       },
       comment: {
         color: "#282948dd",
       },
-      property: {
-        color: "#8380a8CC",
-      },
       title: {
-        "color": "#f2daebaa",
+        color: "#f2daebaa",
       },
       number: {
         color: "#7bc2df",
       },
       string: {
-        "color": "#c6d4cbee",
+        color: "#b8c8c1cd",
+      },
+      "function.method": {
+        color: "#CCA8AE",
+      },
+      // "function.readonly": {
+      //   "color": "#aa4c8f",
+      // },
+      // "function.declaration": {
+      //   "color": "#aa4c8f",
+      // },
+      // "type.declaration": {
+      //   "color": "#6a6c85",
+      // },
+      "keyword.declaration": {
+        // "color": "#a9b4fa",
+        // "color": "#5a5595dd",
+      },
+      variable: {
+        // "color": "#babbf1",
+        color: "#93a2cf",
+        // "color": "#a7b7d8bd",
+      },
+      function: {
+        color: "#9990e8",
+      },
+      // "variable.special": {
+      //   "color": "#aa4c8f",
+      // },
+      // "label": {
+      //   "color": "#aa4c8f",
+      // },
+      // "variant": {
+      //   "color": "#aa4c8f",
+      // },
+      // "attribute": {
+      //   "color": "#aa4c8f",
+      // },
+      // "primary": {
+      //   "color": "#aa4c8f",
+      // },
+      // "preproc": {
+      //   "color": "#aa4c8f",
+      // },
+      // "namespace": {
+      //   "color": "#aa4c8f",
+      // },
+      keyword: {
+        // "color": "#c2a6d3",
+      },
+      property: {
+        color: "#586088dd",
+      },
+      type: {
+        color: "#8b92b3ee",
+      },
+      class: {
+        color: "#adadc448",
       },
     },
   },

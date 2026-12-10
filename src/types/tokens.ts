@@ -203,13 +203,13 @@ export type SemanticTokenColors = {
 export type TokenStyle = {
 	foreground?: string;
 	fontStyle?:
-		| ""
-		| "italic"
-		| "bold"
-		| "underline"
-		| "strikethrough"
-		| "italic underline"
-		| "bold underline";
+	| ""
+	| "italic"
+	| "bold"
+	| "underline"
+	| "strikethrough"
+	| "italic underline"
+	| "bold underline";
 };
 
 /**
@@ -244,6 +244,15 @@ export type Integration = {
 };
 
 export type Semantic = SemanticTokenColors;
+
+/**
+ * Semantic colors as authored on a theme.
+ *
+ * Beyond the base token types, VS Code accepts composed selectors such as
+ * `function.declaration` and `*.library`, which have no fixed key set, so extra
+ * entries are allowed alongside the known ones.
+ */
+export type SemanticAssignments = Semantic & Partial<Record<string, ColorLike>>;
 
 export type VSCodeTheme = {
 	mapping: {

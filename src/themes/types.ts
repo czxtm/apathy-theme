@@ -18,6 +18,7 @@ import type { ThemeFilters } from "../filters";
 import type {
   ModifierConfig,
   Semantic,
+  SemanticAssignments,
   SemanticTokenModifier,
   SemanticTokenType,
 } from "../types";
@@ -36,8 +37,8 @@ export enum Variant {
 // Color Palette
 // ============================================================================
 
-export type { ColorLike } from "../core/color";
 export { toHex } from "../core/color";
+export type { ColorLike } from "../core/color";
 export type { ThemeColorPath, ThemePath, UIPath } from "./themePaths.generated";
 
 export type ColorPalette = Record<string, ColorLike>;
@@ -217,6 +218,8 @@ export interface TokenAssignments {
   special: {
     /** <Component /> */
     jsxClass: ColorLike;
+    /** The `*` in `import * as ns` / `export * from` (falls back to `meta.macro`) */
+    importAll?: ColorLike;
   };
 }
 
@@ -695,10 +698,10 @@ export interface StatusColor<ColorValue extends ColorLike = ColorLike> {
 export type InteractiveElementState<ColorValue extends ColorLike = ColorLike> =
   | ColorValue
   | {
-      background?: ColorValue;
-      foreground?: ColorValue;
-      border?: ColorValue;
-    };
+    background?: ColorValue;
+    foreground?: ColorValue;
+    border?: ColorValue;
+  };
 
 export interface InteractiveElementColors<ColorValue extends ColorLike = ColorLike> {
   background: ColorValue;
@@ -767,6 +770,13 @@ export interface UserInterface<ColorValue extends ColorLike> {
     active: ColorValue;
     /** Subtle dividers, less prominent */
     subtle: ColorValue;
+    /**
+     * Structural seams between major workbench regions (sidebar/editor,
+     * panel/editor, editor group/group). Distinct from `default` because these
+     * can read as recessed shadow rather than a drawn line, while component
+     * borders stay tinted. Falls back to `default` when unset.
+     */
+    seam?: ColorValue;
     /** Separator lines */
     separator: ColorValue;
     /** Disabled border color */
@@ -868,6 +878,13 @@ export interface UserInterface<ColorValue extends ColorLike> {
       backgroundActive: ColorValue;
       foreground?: ColorValue;
       border?: ColorValue;
+    };
+    /**
+     * Find/search result highlight. Falls back to the strong word highlight.
+     * @example Zed: `search.match_background`, `search.active_match_background`
+     */
+    findMatch?: {
+      background: ColorValue;
     };
   };
 
@@ -1167,12 +1184,12 @@ export interface SemanticTokens {
   parameter?: ColorLike;
   variable?: ColorLike | { default: ColorLike; readonly?: ColorLike };
   property?:
-    | ColorLike
-    | { default: ColorLike; declaration?: ColorLike; readonly?: ColorLike };
+  | ColorLike
+  | { default: ColorLike; declaration?: ColorLike; readonly?: ColorLike };
   function?: ColorLike | { default: ColorLike; declaration?: ColorLike };
   method?:
-    | ColorLike
-    | { default: ColorLike; declaration?: ColorLike; static?: ColorLike };
+  | ColorLike
+  | { default: ColorLike; declaration?: ColorLike; static?: ColorLike };
   decorator?: ColorLike;
   macro?: ColorLike;
 }
@@ -1183,7 +1200,7 @@ export interface LanguageSpecificTokens {
   };
 }
 
-export interface SemanticOverrides extends SemanticTokens, LanguageSpecificTokens {}
+export interface SemanticOverrides extends SemanticTokens, LanguageSpecificTokens { }
 
 // ============================================================================
 // Complete Theme Definition
@@ -1215,7 +1232,7 @@ export interface ThemeDefinition<ColorValue extends ColorLike = ColorLike> {
   ui: UserInterface<ColorValue> & Partial<UIComponents<ColorValue>>;
 
   /** Optional semantic token overrides for fine-tuning */
-  semantic?: Semantic;
+  semantic?: SemanticAssignments;
 
   /** Optional modifier handlers */
   modifiers?: {
@@ -1273,7 +1290,7 @@ export interface SlimThemeDefinition<ColorValue extends ColorLike = ColorLike> {
   languageOverrides?: ThemeDefinition<ColorValue>["languageOverrides"];
   ui: DeepPartial<UserInterface<ColorValue>>;
   componentOverrides?: ComponentOverrides<ColorValue>;
-  semantic?: Partial<Semantic>;
+  semantic?: Partial<SemanticAssignments>;
   modifiers?: ThemeDefinition<ColorValue>["modifiers"];
   filters?: ThemeFilters;
   semanticHighlighting?: boolean;
@@ -1533,11 +1550,12 @@ function normalizeSyntax(syntax: SyntaxDefinition): TokenAssignments {
         syntax.types?.class,
         typesDefault,
       ) as ColorLike,
+      importAll: syntax.special?.importAll,
     },
   };
 }
 
-function deriveSemantic(tokens: TokenAssignments): Semantic {
+function deriveSemantic(tokens: TokenAssignments): SemanticAssignments {
   return {
     comment: tokens.comments,
     string: tokens.strings.default,
@@ -1572,6 +1590,32 @@ function deriveSemantic(tokens: TokenAssignments): Semantic {
       tokens.variables.default,
     ) as ColorLike,
     label: firstDefined(tokens.meta.label, tokens.meta.default) as ColorLike,
+
+    // Composed selectors VS Code accepts but that have no base token type.
+    // These default to the same tokens the TextMate scopes use, so a theme only
+    // needs to declare one when semantic highlighting should diverge.
+    const: tokens.constants.default,
+    punctuation: tokens.punctuation.default,
+    enumMember: tokens.constants.default,
+    "function.declaration": firstDefined(
+      tokens.functions.declaration,
+      tokens.functions.default,
+    ) as ColorLike,
+    "function.readonly": tokens.functions.default,
+    "enum.defaultLibrary": firstDefined(
+      tokens.types.enum,
+      tokens.types.default,
+    ) as ColorLike,
+    "struct.defaultLibrary": firstDefined(
+      tokens.types.class,
+      tokens.types.default,
+    ) as ColorLike,
+    "*.namespace": firstDefined(
+      tokens.types.namespace,
+      tokens.types.default,
+    ) as ColorLike,
+    "*.declaration": firstDefined(tokens.types.enum, tokens.types.default) as ColorLike,
+    "*.library": tokens.types.default,
   };
 }
 
@@ -1625,7 +1669,7 @@ export function get<T extends { default: ColorLike }>(
 export function semantic(
   value:
     | ColorLike
-    | { default: ColorLike; [key: string]: ColorLike | undefined }
+    | { default: ColorLike;[key: string]: ColorLike | undefined }
     | undefined,
   variant?: string,
 ): string | undefined {

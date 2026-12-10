@@ -8,7 +8,7 @@ describe("obsidian publish", () => {
 
 		expect(css).toContain("apathy /// minted Theme for Obsidian Publish");
 		expect(css).toContain("--font-text-size: 16px;");
-		expect(css).toContain("--background-primary: #0c0c13ff;");
+		expect(css).toContain("--background-primary: #08080aff;");
 		expect(css).toContain("--text-normal: #7b8ab1b5;");
 		expect(css).toContain("--color-red-rgb: 217, 106, 146;");
 		expect(css).toContain("body.theme-light.apathy-publish-theme-apathy-minted,");

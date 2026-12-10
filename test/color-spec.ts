@@ -256,7 +256,17 @@ function assertColor(
 	opts: ColorSpecOptions,
 ): void {
 	const alphaThresh = opts.alphaThreshold ?? 0.05;
-	const actualStr = typeof actual === "string" ? actual : String(actual);
+	// Color instances (and other objects) must stringify to a parseable color.
+	const actualStr =
+		typeof actual === "string"
+			? actual
+			: actual != null &&
+				typeof actual === "object" &&
+				typeof (actual as { hexa?: () => string }).hexa === "function"
+				? (actual as { hexa: () => string }).hexa()
+				: String(actual);
+
+	expect(actual, `"${path}" is missing from generated output`).toBeDefined();
 
 	const aLch = toLch(actualStr);
 	const eLch = toLch(expected);
@@ -310,6 +320,50 @@ function assertColor(
 
 type ActualFn = () => unknown;
 
+/** Normalize TextMate / theme scopes for equality (order-insensitive). */
+function normalizeScope(scope: unknown): string {
+	if (Array.isArray(scope)) {
+		return [...scope].map(String).sort().join("\0");
+	}
+	if (typeof scope === "string") return scope;
+	return "";
+}
+
+function scopeLabel(scope: unknown): string {
+	if (Array.isArray(scope)) return scope.map(String).join(", ");
+	if (typeof scope === "string") return scope;
+	return "";
+}
+
+/**
+ * Resolve an expected array item against actual.
+ * Token-color entries (`{ scope, settings }`) match by scope so specs can
+ * assert a subset without depending on generator order. Everything else
+ * stays index-based.
+ */
+function resolveArrayItem(
+	actualArr: unknown[],
+	expectedItem: unknown,
+	index: number,
+): unknown {
+	if (
+		expectedItem !== null &&
+		typeof expectedItem === "object" &&
+		!Array.isArray(expectedItem) &&
+		"scope" in expectedItem
+	) {
+		const want = normalizeScope((expectedItem as { scope: unknown }).scope);
+		return actualArr.find(
+			(item) =>
+				item !== null &&
+				typeof item === "object" &&
+				"scope" in item &&
+				normalizeScope((item as { scope: unknown }).scope) === want,
+		);
+	}
+	return actualArr[index];
+}
+
 /**
  * Recursively walk `expected`, registering one `test()` per leaf color field
  * and one `describe()` per nested object/array scope.
@@ -326,27 +380,34 @@ function runSpec(
 		for (let i = 0; i < expected.length; i++) {
 			const idx = i;
 			const child = expected[idx];
+			const label =
+				child !== null &&
+					typeof child === "object" &&
+					!Array.isArray(child) &&
+					"scope" in child
+					? scopeLabel((child as { scope: unknown }).scope) || `[${idx}]`
+					: `[${idx}]`;
 
 			if (isColorString(child)) {
-				test(`[${idx}]`, () => {
+				test(label, () => {
 					const actual = getActual() as unknown[];
-					assertColor(actual[idx], child, `[${idx}]`, opts);
+					assertColor(resolveArrayItem(actual, child, idx), child, label, opts);
 				});
 			} else if (child !== null && typeof child === "object") {
-				describe(`[${idx}]`, () => {
+				describe(label, () => {
 					runSpec(
 						() => {
 							const actual = getActual() as unknown[];
-							return actual[idx];
+							return resolveArrayItem(actual, child, idx);
 						},
 						child,
 						opts,
 					);
 				});
 			} else {
-				test(`[${idx}]`, () => {
+				test(label, () => {
 					const actual = getActual() as unknown[];
-					expect(actual[idx]).toBe(child);
+					expect(resolveArrayItem(actual, child, idx)).toBe(child);
 				});
 			}
 		}
