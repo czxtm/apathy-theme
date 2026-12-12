@@ -68,8 +68,8 @@
     "bump:minor": "bun run src/main.ts bump minor",
     "bump:major": "bun run src/main.ts bump major",
     "vscode:prepublish": "bun run build",
-    "release": "bunx release-it",
-    "release:ci": "bunx release-it --ci",
+    "release": "bun run packages/scripts/release.ts",
+    "release:ci": "bun run packages/scripts/release.ts --ci",
     "pack": "vsce package --no-dependencies",
     "publish": "vsce publish --no-dependencies"
   },
