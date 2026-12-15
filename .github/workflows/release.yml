@@ -132,8 +132,3 @@ jobs:
           pat: ${{ secrets.VSCE_PAT }}
           registryUrl: https://marketplace.visualstudio.com
           extensionFile: ${{ steps.publishToOpenVSX.outputs.vsixPath }}
-
-      - name: Release Zed Extension
-        run: |
-          bun run packages/scripts/update-zed-version.ts ${{ steps.bump.outputs.version }} || true
-          bash packages/scripts/update-zed-submodule.sh
